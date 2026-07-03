@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="facet-divider" />
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <p className="font-display text-lg font-bold text-white">GELOB&B</p>
+          <p className="font-display text-lg font-bold text-white">GELO B&B</p>
           <p className="mt-3 max-w-xs text-sm text-glacier-300">
             Gelo em cubo cristalino, produzido com água triplamente filtrada. Entregamos para bares,
             restaurantes, eventos e distribuidoras.
