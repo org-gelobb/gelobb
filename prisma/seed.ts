@@ -28,16 +28,6 @@ async function main() {
       estoque: 120,
       imagemUrl: null,
     },
-    {
-      nome: "Gelo em Cubo Premium (formato bala)",
-      slug: "gelo-cubo-premium-bala",
-      descricao:
-        "Formato alongado, derretimento ainda mais lento, pensado para coquetelaria e drinks autorais.",
-      precoCent: 2190,
-      unidade: "saco 5kg",
-      estoque: 80,
-      imagemUrl: null,
-    },
   ];
 
   for (const p of produtos) {
