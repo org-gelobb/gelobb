@@ -13,18 +13,18 @@ async function main() {
       slug: "gelo-cubo-cristal-5kg",
       descricao:
         "Gelo em cubo 100% cristalino, produzido com água filtrada e purificada. Ideal para bares, restaurantes e eventos. Derretimento lento e sem sabor residual.",
-      precoCent: 1590,
+      precoCent: 10,
       unidade: "saco 5kg",
       estoque: 200,
       imagemUrl: null,
     },
     {
-      nome: "Gelo em Cubo Cristal - Saco 20kg",
-      slug: "gelo-cubo-cristal-20kg",
+      nome: "Galão de Água - 20L",
+      slug: "galão-de-água-20L",
       descricao:
         "Nossa embalagem econômica para grandes volumes: bares, buffets e distribuidoras. Mesmo padrão de pureza do saco de 5kg.",
-      precoCent: 5290,
-      unidade: "saco 20kg",
+      precoCent: 18,
+      unidade: "1 unidade",
       estoque: 120,
       imagemUrl: null,
     },
