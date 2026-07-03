@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: theme(fontFamily.display);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+/* Divisor "faceta de gelo" - o elemento assinatura do site: uma linha quebrada
+   que lembra a aresta de um cubo de gelo visto de perto, usada para separar
+   seções em vez de uma linha reta genérica. */
+.facet-divider {
+  height: 10px;
+  width: 100%;
+  background: linear-gradient(115deg, transparent 49.3%, #2EC4B6 49.3%, #2EC4B6 50.7%, transparent 50.7%),
+    linear-gradient(65deg, transparent 49.3%, #8ECAE6 49.3%, #8ECAE6 50.7%, transparent 50.7%);
+  background-size: 40px 40px;
+  opacity: 0.5;
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B7A8F;
+}
+
+:focus-visible {
+  outline: 2px solid #2EC4B6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
