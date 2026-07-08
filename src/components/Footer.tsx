@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-glacier-100 bg-glacier-900 text-glacier-100">
+    <footer className="mt-24 border-t border-glacier-100 bg-[#0a2752] text-glacier-100">
       <div className="facet-divider" />
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
