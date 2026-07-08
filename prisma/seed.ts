@@ -16,7 +16,7 @@ async function main() {
       precoCent: 10,
       unidade: "saco 5kg",
       estoque: 200,
-      imagemUrl: null,
+      imagemUrl: public/gelo.site.jpg,
     },
     {
       nome: "Galão de Água - 20L",
