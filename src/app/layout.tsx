@@ -24,7 +24,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gelo B&B — Não é só gelo. É o padrão! ",
+  title: "Gelo B&B — É o padrão ! ",
   description:
     "Gelo em cubo cristalino, produzido com água triplamente filtrada. Entrega para bares, restaurantes e eventos.",
 };
