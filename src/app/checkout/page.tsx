@@ -57,7 +57,7 @@ export default function CheckoutPage() {
     return (
       <section className="mx-auto max-w-xl px-6 py-24 text-center">
         <h1 className="font-display text-2xl font-bold text-glacier-900">Seu carrinho está vazio</h1>
-        <p className="mt-2 text-steel">Volte aos produtos para adicionar itens antes do checkout.</p>
+        <p className="mt-2 text-steel">Volte aos produtos para adicionar itens antes do check-in.</p>
       </section>
     );
   }
