@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
           <p className="font-display text-lg font-bold text-white">GELO B&B</p>
-          <p className="mt-3 max-w-xs text-sm text-glacier-300">
+          <p className="mt-3 max-w-xs text-sm text-glacier-100">
             Gelo em cubo cristalino, produzido com água triplamente filtrada. Entregamos para bares,
             restaurantes, eventos e distribuidoras.
           </p>
@@ -21,14 +21,14 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <p className="spec-label text-glacier-300">Contato</p>
-          <ul className="mt-3 space-y-2 text-sm text-glacier-300">
+          <p className="spec-label text-glacier-100">Contato</p>
+          <ul className="mt-3 space-y-2 text-sm text-glacier-100">
             <li>gelodobb@gmail.com</li>
             <li>(11) 3333-1183</li>
           </ul>
         </div>
       </div>
-      <p className="border-t border-glacier-700 px-6 py-4 text-center font-mono text-xs text-glacier-300">
+      <p className="border-t border-glacier-700 px-6 py-4 text-center font-mono text-xs text-glacier-100">
         © {new Date().getFullYear()} Gelo B&B. Todos os direitos reservados.
       </p>
     </footer>
