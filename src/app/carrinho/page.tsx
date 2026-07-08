@@ -60,10 +60,10 @@ export default function CarrinhoPage() {
         <span className="font-mono text-2xl text-glacier-900">{formatarPreco(totalCent)}</span>
       </div>
       <Link
-        href="/checkout"
+        href="/checkin"
         className="mt-8 block w-full rounded-full bg-glacier-900 py-4 text-center font-medium text-white hover:bg-glacier-500"
       >
-        Ir para o checkout
+        Ir para o check-in
       </Link>
     </section>
   );
