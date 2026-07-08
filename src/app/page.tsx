@@ -34,20 +34,20 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-glacier-900">
+        <h2 className="font-display text-2xl font-bold text-glacier-700">
           Por que escolher o Gelo B&B
         </h2>
         <div className="mt-8 grid gap-8 sm:grid-cols-3">
           <div>
-            <p className="font-display text-lg font-bold text-glacier-900">Qualidade</p>
+            <p className="font-display text-lg font-bold text-glacier-700">Qualidade</p>
             <p className="mt-2 text-sm text-steel">Nosso gelo é produzido com água triplamente filtrada. Além disso, realizamos análises laborátoriais periodicamente em nossos produtos.  </p>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-glacier-900">Compromisso com o cliente.</p>
+            <p className="font-display text-lg font-bold text-glacier-700">Compromisso com o cliente.</p>
             <p className="mt-2 text-sm text-steel">Prezamos por uma entrega rápida e um atendimento com exelência.</p>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-glacier-900">Para todos os públicos</p>
+            <p className="font-display text-lg font-bold text-glacier-700">Para todos os públicos</p>
             <p className="mt-2 text-sm text-steel">Atendemos atacado e varejo. Da sua casa, ao seu negócio.</p>
           </div>
         </div>
