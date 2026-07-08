@@ -1,70 +1,58 @@
-"use client";
-
 import Link from "next/link";
-import { useCarrinho } from "@/components/CartContext";
-import { formatarPreco } from "@/lib/format";
 
-export default function CarrinhoPage() {
-  const { itens, atualizarQuantidade, remover, totalCent } = useCarrinho();
-
-  if (itens.length === 0) {
-    return (
-      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <h1 className="font-display text-3xl font-bold text-glacier-900">Seu carrinho está vazio</h1>
-        <p className="mt-3 text-steel">Adicione produtos para continuar.</p>
-        <Link
-          href="/produtos"
-          className="mt-8 inline-block rounded-full bg-glacier-900 px-6 py-3 font-medium text-white hover:bg-glacier-500"
-        >
-          Ver produtos
-        </Link>
-      </section>
-    );
-  }
-
+export default function HomePage() {
   return (
-    <section className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="font-display text-3xl font-bold text-glacier-900">Seu carrinho</h1>
-      <div className="mt-8 divide-y divide-glacier-100 rounded-2xl border border-glacier-100">
-        {itens.map((item) => (
-          <div key={item.produtoId} className="flex items-center justify-between gap-4 p-5">
-            <div>
-              <p className="font-display font-semibold text-glacier-900">{item.nome}</p>
-              <p className="spec-label">{item.unidade}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <input
-                type="number"
-                min={1}
-                max={500}
-                value={item.quantidade}
-                onChange={(e) => atualizarQuantidade(item.produtoId, Number(e.target.value))}
-                className="w-16 rounded-lg border border-glacier-100 px-2 py-1 text-center font-mono"
-              />
-              <span className="w-24 text-right font-mono text-glacier-900">
-                {formatarPreco(item.precoCent * item.quantidade)}
-              </span>
-              <button
-                onClick={() => remover(item.produtoId)}
-                aria-label={`Remover ${item.nome}`}
-                className="text-steel hover:text-red-500"
-              >
-                Remover
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-8 flex items-center justify-between">
-        <span className="font-display text-xl text-glacier-900">Total</span>
-        <span className="font-mono text-2xl text-glacier-900">{formatarPreco(totalCent)}</span>
-      </div>
-      <Link
-        href="/checkout"
-        className="mt-8 block w-full rounded-full bg-glacier-900 py-4 text-center font-medium text-white hover:bg-glacier-500"
+    <>
+      <section
+        className="relative flex min-h-[70vh] items-center justify-center bg-cover bg-center text-center"
+        style={{ backgroundImage: "url('/fundo.site.jpg')" }}
       >
-        Ir para o checkout
-      </Link>
-    </section>
+        <div className="absolute inset-0 bg-glacier-900/60" />
+        <div className="relative mx-auto max-w-2xl px-6 py-24 text-white">
+          <p className="spec-label text-glacier-100">Gelo B&B</p>
+          <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
+            Não é só gelo. É o padrão.
+          </h1>
+          <p className="mt-4 text-lg text-glacier-100">
+            Gelo em cubo cristalino, produzido com água triplamente filtrada.
+            Entrega para bares, restaurantes e eventos.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              href="/produtos"
+              className="rounded-full bg-white px-6 py-3 font-medium text-glacier-900 hover:bg-glacier-100"
+            >
+              Ver produtos
+            </Link>
+            <Link
+              href="/contato"
+              className="rounded-full border border-white px-6 py-3 font-medium text-white hover:bg-white/10"
+            >
+              Falar com a gente
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 py-16 text-center">
+        <h2 className="font-display text-2xl font-bold text-glacier-900">
+          Por que escolher o Gelo B&B
+        </h2>
+        <div className="mt-8 grid gap-8 sm:grid-cols-3">
+          <div>
+            <p className="font-display text-lg font-semibold text-glacier-900">100% cristalino</p>
+            <p className="mt-2 text-sm text-steel">Água filtrada e purificada, sem sabor residual.</p>
+          </div>
+          <div>
+            <p className="font-display text-lg font-semibold text-glacier-900">Entrega térmica</p>
+            <p className="mt-2 text-sm text-steel">Transportado em caixas térmicas, selado na hora.</p>
+          </div>
+          <div>
+            <p className="font-display text-lg font-semibold text-glacier-900">Pra todo tamanho</p>
+            <p className="mt-2 text-sm text-steel">Sacos de 5kg e galões de 20L, sob medida pro seu negócio.</p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
