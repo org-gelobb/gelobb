@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { useCarrinho } from "./CartContext";
 import { formatarPreco } from "@/lib/format";
@@ -12,19 +11,27 @@ type Produto = {
   precoCent: number;
   unidade: string;
   estoque: number;
+  imagemUrl?: string | null;
 };
 
 export default function ProductCard({ produto }: { produto: Produto }) {
   const { adicionar } = useCarrinho();
   const semEstoque = produto.estoque <= 0;
-
   return (
     <div className="group flex flex-col rounded-2xl border border-glacier-100 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-glacier-100">
-      <div className="mb-4 flex aspect-square items-center justify-center rounded-xl bg-gradient-to-br from-glacier-100 to-glacier-300">
-        <svg viewBox="0 0 64 64" className="h-16 w-16 text-glacier-900/70">
-          <rect x="10" y="10" width="44" height="44" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
-          <path d="M10 10 L54 54 M54 10 L10 54" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-        </svg>
+      <div className="mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-glacier-100 to-glacier-300">
+        {produto.imagemUrl ? (
+          <img
+            src={produto.imagemUrl}
+            alt={produto.nome}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <svg viewBox="0 0 64 64" className="h-16 w-16 text-glacier-900/70">
+            <rect x="10" y="10" width="44" height="44" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M10 10 L54 54 M54 10 L10 54" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+          </svg>
+        )}
       </div>
       <p className="spec-label">{produto.unidade}</p>
       <Link href={`/produtos/${produto.slug}`} className="mt-1 font-display text-lg font-semibold text-glacier-900 hover:text-glacier-500">
