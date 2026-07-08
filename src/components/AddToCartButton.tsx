@@ -26,7 +26,7 @@ export default function AddToCartButton({
         <button
           aria-label="Diminuir quantidade"
           onClick={() => setQuantidade((q) => Math.max(1, q - 1))}
-          className="px-4 py-2 text-lg text-glacier-900 hover:text-glacier-500"
+          className="px-4 py-2 text-lg text-glacier-900 hover:text-glacier-100"
         >
           −
         </button>
@@ -34,7 +34,7 @@ export default function AddToCartButton({
         <button
           aria-label="Aumentar quantidade"
           onClick={() => setQuantidade((q) => Math.min(500, q + 1))}
-          className="px-4 py-2 text-lg text-glacier-900 hover:text-glacier-500"
+          className="px-4 py-2 text-lg text-glacier-900 hover:text-glacier-100"
         >
           +
         </button>
@@ -42,7 +42,7 @@ export default function AddToCartButton({
       <button
         disabled={disabled}
         onClick={handleAdicionar}
-        className="rounded-full bg-glacier-900 px-6 py-3 font-medium text-white transition-colors hover:bg-glacier-500 disabled:cursor-not-allowed disabled:bg-steel"
+        className="rounded-full bg-glacier-900 px-6 py-3 font-medium text-white transition-colors hover:bg-glacier-100 disabled:cursor-not-allowed disabled:bg-steel"
       >
         {disabled ? "Esgotado" : adicionado ? "Adicionado ✓" : "Adicionar ao carrinho"}
       </button>
