@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCarrinho } from "@/components/CartContext";
 import { formatarPreco } from "@/lib/format";
 
-export default function CheckinPage() {
+export default function CheckoutPage() {
   const { itens, totalCent, limpar } = useCarrinho();
   const router = useRouter();
   const [carregando, setCarregando] = useState(false);
@@ -32,7 +32,7 @@ export default function CheckinPage() {
     };
 
     try {
-      const res = await fetch("/api/checkin", {
+      const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -46,7 +46,7 @@ export default function CheckinPage() {
       }
 
       limpar();
-      router.push(`/checkin/confirmacao?pedido=${data.pedidoId}`);
+      router.push(`/checkout/confirmacao?pedido=${data.pedidoId}`);
     } catch {
       setErro("Falha de conexão. Verifique sua internet e tente novamente.");
       setCarregando(false);
