@@ -11,7 +11,7 @@ type Produto = {
   precoCent: number;
   unidade: string;
   estoque: number;
-  imagemUrl?: string | null;
+  imagemUrl?: string | "/galão.site.jpg";
 };
 
 export default function ProductCard({ produto }: { produto: Produto }) {
