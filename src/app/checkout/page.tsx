@@ -46,7 +46,7 @@ export default function CheckoutPage() {
       }
 
       limpar();
-      router.push(`/checkout/confirmacao?pedido=${data.pedidoId}`);
+      router.push(`/checkin/confirmacao?pedido=${data.pedidoId}`);
     } catch {
       setErro("Falha de conexão. Verifique sua internet e tente novamente.");
       setCarregando(false);
