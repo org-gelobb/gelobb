@@ -15,9 +15,9 @@ export default function Footer() {
         <div>
           <p className="spec-label text-glacier-300">Navegação</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/produtos" className="hover:text-glacier-500">Produtos</Link></li>
-            <li><Link href="/sobre" className="hover:text-glacier-500">Sobre</Link></li>
-            <li><Link href="/contato" className="hover:text-glacier-500">Contato</Link></li>
+            <li><Link href="/produtos" className="hover:text-white">Produtos</Link></li>
+            <li><Link href="/sobre" className="hover:text-white">Sobre</Link></li>
+            <li><Link href="/contato" className="hover:text-white">Contato</Link></li>
           </ul>
         </div>
         <div>
