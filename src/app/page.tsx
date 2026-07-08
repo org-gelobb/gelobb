@@ -9,7 +9,6 @@ export default function HomePage() {
       >
         <div className="absolute inset-0 bg-glacier-900/60" />
         <div className="relative mx-auto max-w-2xl px-6 py-24 text-white">
-          <p className="spec-label text-glacier-100">Gelo B&B</p>
           <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
             Não é só gelo. É o padrão.
           </h1>
