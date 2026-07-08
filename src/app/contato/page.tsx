@@ -9,11 +9,11 @@ export default function ContatoPage() {
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         <div className="rounded-2xl border border-glacier-100 p-6">
           <p className="spec-label">E-mail</p>
-          <p className="mt-1 font-display text-lg text-glacier-900">contato@geloexemplo.com.br</p>
+          <p className="mt-1 font-display text-lg text-glacier-900">gelodobb@gmail.com</p>
         </div>
         <div className="rounded-2xl border border-glacier-100 p-6">
           <p className="spec-label">WhatsApp / Telefone</p>
-          <p className="mt-1 font-display text-lg text-glacier-900">(11) 0000-0000</p>
+          <p className="mt-1 font-display text-lg text-glacier-900">(11) 94725-3161 / (11) 3333-1183</p>
         </div>
       </div>
     </section>
