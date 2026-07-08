@@ -24,9 +24,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gelo Puro — Gelo em cubo cristalino",
+  title: "Gelo B&B — Não é só gelo. É o padrão! ",
   description:
-    "Gelo em cubo cristalino, produzido com água purificada. Entrega para bares, restaurantes e eventos.",
+    "Gelo em cubo cristalino, produzido com água triplamente filtrada. Entrega para bares, restaurantes e eventos.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
