@@ -34,7 +34,7 @@ export default function ProductCard({ produto }: { produto: Produto }) {
         )}
       </div>
       <p className="spec-label">{produto.unidade}</p>
-      <Link href={`/produtos/${produto.slug}`} className="mt-1 font-display text-lg font-semibold text-glacier-900 hover:text-glacier-500">
+      <Link href={`/produtos/${produto.slug}`} className="mt-1 font-display text-lg font-semibold text-glacier-900 hover:text-glacier-100">
         {produto.nome}
       </Link>
       <p className="mt-2 line-clamp-2 text-sm text-steel">{produto.descricao}</p>
@@ -52,7 +52,7 @@ export default function ProductCard({ produto }: { produto: Produto }) {
               unidade: produto.unidade,
             })
           }
-          className="rounded-full bg-glacier-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-glacier-500 disabled:cursor-not-allowed disabled:bg-steel"
+          className="rounded-full bg-glacier-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-glacier-100 disabled:cursor-not-allowed disabled:bg-steel"
         >
           {semEstoque ? "Esgotado" : "Adicionar"}
         </button>
