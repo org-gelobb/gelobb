@@ -39,16 +39,16 @@ export default function HomePage() {
         </h2>
         <div className="mt-8 grid gap-8 sm:grid-cols-3">
           <div>
-            <p className="font-display text-lg font-semibold text-glacier-900">Qualidade</p>
-            <p className="mt-2 text-sm text-steel">Nosso gelo é prodouzido com água triplamente filtrada. Além disso, realizamos análises laborátoriais periodicamente em nossos produtos.  </p>
+            <p className="font-display text-lg font-bold text-glacier-900">Qualidade</p>
+            <p className="mt-2 text-sm text-steel">Nosso gelo é produzido com água triplamente filtrada. Além disso, realizamos análises laborátoriais periodicamente em nossos produtos.  </p>
           </div>
           <div>
-            <p className="font-display text-lg font-semibold text-glacier-900">Compromisso com o cliente.</p>
+            <p className="font-display text-lg font-bold text-glacier-900">Compromisso com o cliente.</p>
             <p className="mt-2 text-sm text-steel">Prezamos por uma entrega rápida e um atendimento com exelência.</p>
           </div>
           <div>
-            <p className="font-display text-lg font-semibold text-glacier-900">Para todos os públicos</p>
-            <p className="mt-2 text-sm text-steel">Atendemos atacado e varejo, da sua casa ao seu negócio.</p>
+            <p className="font-display text-lg font-bold text-glacier-900">Para todos os públicos</p>
+            <p className="mt-2 text-sm text-steel">Atendemos atacado e varejo. Da sua casa, ao seu negócio.</p>
           </div>
         </div>
       </section>
