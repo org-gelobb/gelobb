@@ -7,11 +7,11 @@ const config: Config = {
       colors: {
         glacier: {
           950: "#081525",
-          900: "#0B2545",
+          900: "#0a1c59",
           700: "#123A6B",
           500: "#2EC4B6",
           300: "#8ECAE6",
-          100: "#E6F3F7",
+          100: "#d6e2ee",
           50: "#F7FAFC",
         },
         frost: "#13293D",
