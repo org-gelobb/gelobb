@@ -26,7 +26,7 @@ async function main() {
       precoCent: 18,
       unidade: "1 unidade",
       estoque: 120,
-      imagemUrl: null,
+      imagemUrl: "/galão.site.jpg",
     },
   ];
 
