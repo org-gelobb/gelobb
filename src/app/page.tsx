@@ -217,7 +217,7 @@ export default function HomePage() {
               Confira o que nossos clientes dizem sobre a gente no Google.
             </p>
             
-              href="https://share.google/hcD7YhNA77oqotdjS"
+              <a href="https://share.google/hcD7YhNA77oqotdjS"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
