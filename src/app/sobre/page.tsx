@@ -5,10 +5,9 @@ export default function SobrePage() {
       <h1 className="mt-2 font-display text-4xl font-bold text-glacier-900">Como fazemos nosso gelo</h1>
       <div className="prose prose-neutral mt-8 max-w-none text-steel">
         <p>
-          Começamos filtrando a água para remover cloro, sedimentos e qualquer sabor que possa
-          interferir no seu drink. Em seguida, ela passa por um processo de congelamento
-          direcional e lento — o mesmo princípio usado por fabricantes de gelo artesanal —
-          que expulsa o ar de dentro do cubo enquanto ele congela de fora para dentro.
+          Começamos filtrando a água para remover cloro, sedimentos e qualquer impuresa que possa
+          interferir no consumo. Em seguida, ela passa por um processo de congelamento
+          direcional e lento, que expulsa o ar de dentro do cubo enquanto ele congela de fora para dentro.
         </p>
         <p>
           O resultado é um cubo transparente, mais denso e que derrete mais devagar, mantendo
