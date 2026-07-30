@@ -40,9 +40,7 @@ export default function HomePage() {
         <div className="mt-8 grid gap-8 sm:grid-cols-3">
           <div>
             <p className="font-display text-lg font-bold text-glacier-700">Qualidade</p>
-            <p className="mt-2 text-sm text-steel">
-              Nosso gelo é produzido com água triplamente filtrada. Além disso, realizamos análises
-              laboratoriais periodicamente em nossos produtos.
+            <p className="mt-2 text-sm text-steel">Nosso gelo é produzido com água triplamente filtrada. Além disso, realizamos análises laboratoriais periodicamente em nossos produtos.</p>
             </p>
           </div>
           <div>
