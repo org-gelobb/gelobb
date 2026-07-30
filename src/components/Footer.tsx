@@ -25,6 +25,16 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm text-glacier-100">
             <li>gelodobb@gmail.com</li>
             <li>(11) 3333-1183</li>
+            <li>
+              
+                href="https://instagram.com/bb_gelo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                @bb_gelo
+              </a>
+            </li>
           </ul>
         </div>
       </div>
