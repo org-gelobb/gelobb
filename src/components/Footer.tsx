@@ -1,47 +1,46 @@
-export default function ContatoPage() {
+import Link from "next/link";
+
+export default function Footer() {
   return (
-    <section className="mx-auto max-w-3xl px-6 py-16">
-      <p className="spec-label text-glacier-500">Contato</p>
-      <h1 className="mt-2 font-display text-4xl font-bold text-glacier-900">Fale com a gente</h1>
-      <p className="mt-4 text-steel">
-        Para pedidos por atacado, entregas recorrentes ou dúvidas, use um dos canais abaixo.
+    <footer className="mt-24 border-t border-glacier-100 bg-[#0a2752] text-glacier-100">
+      <div className="facet-divider" />
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+        <div>
+          <p className="font-display text-lg font-bold text-white">GELO B&B</p>
+          <p className="mt-3 max-w-xs text-sm text-glacier-100">
+            Gelo em cubo cristalino, produzido com água triplamente filtrada. Entregamos para bares,
+            restaurantes, eventos e distribuidoras.
+          </p>
+        </div>
+        <div>
+          <p className="spec-label text-glacier-300">Navegação</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><Link href="/produtos" className="hover:text-white">Produtos</Link></li>
+            <li><Link href="/sobre" className="hover:text-white">Sobre</Link></li>
+            <li><Link href="/contato" className="hover:text-white">Contato</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="spec-label text-glacier-100">Contato</p>
+          <ul className="mt-3 space-y-2 text-sm text-glacier-100">
+            <li>gelodobb@gmail.com</li>
+            <li>(11) 3333-1183</li>
+            <li>
+              <a
+                href="https://instagram.com/bb_gelo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                @bb_gelo
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p className="border-t border-glacier-700 px-6 py-4 text-center font-mono text-xs text-glacier-100">
+        © {new Date().getFullYear()} Gelo B&B. Todos os direitos reservados.
       </p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2">
-        <div className="rounded-2xl border border-glacier-100 p-6">
-          <p className="spec-label">E-mail</p>
-          <p className="mt-1 font-display text-lg text-glacier-900">gelodobb@gmail.com</p>
-        </div>
-        <div className="rounded-2xl border border-glacier-100 p-6">
-          <p className="spec-label">WhatsApp / Telefone</p>
-          <p className="mt-1 font-display text-lg text-glacier-900">(11) 94725-3161 / (11) 3333-1183</p>
-        </div>
-        <div className="rounded-2xl border border-glacier-100 p-6">
-          <p className="spec-label">Instagram</p>
-          <a
-            href="https://instagram.com/bb_gelo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 block font-display text-lg text-glacier-900 hover:text-glacier-500"
-          >
-            @bb_gelo
-          </a>
-        </div>
-      </div>
-      <div className="mt-14">
-        <p className="spec-label text-glacier-500">Como chegar</p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-glacier-900">Nosso endereço</h2>
-        <p className="mt-3 text-steel">
-          R. Conselheiro Nébias, 219 - Campos Elíseos, São Paulo - SP, 01203-001
-        </p>
-        <a
-          href="https://share.google/hcD7YhNA77oqotdjS"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-block rounded-full border border-glacier-900 px-6 py-3 font-medium text-glacier-900 hover:bg-glacier-100"
-        >
-          Ver no Google Maps
-        </a>
-      </div>
-    </section>
+    </footer>
   );
 }
