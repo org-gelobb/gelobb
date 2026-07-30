@@ -40,16 +40,40 @@ export default function HomePage() {
         <div className="mt-8 grid gap-8 sm:grid-cols-3">
           <div>
             <p className="font-display text-lg font-bold text-glacier-700">Qualidade</p>
-            <p className="mt-2 text-sm text-steel">Nosso gelo é produzido com água triplamente filtrada. Além disso, realizamos análises laborátoriais periodicamente em nossos produtos.  </p>
+            <p className="mt-2 text-sm text-steel">
+              Nosso gelo é produzido com água triplamente filtrada. Além disso, realizamos análises
+              laboratoriais periodicamente em nossos produtos.
+            </p>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-glacier-700">Compromisso com o cliente.</p>
-            <p className="mt-2 text-sm text-steel">Prezamos por uma entrega rápida e um atendimento com exelência.</p>
+            <p className="font-display text-lg font-bold text-glacier-700">Compromisso com o cliente</p>
+            <p className="mt-2 text-sm text-steel">Prezamos por uma entrega rápida e um atendimento com excelência.</p>
           </div>
           <div>
             <p className="font-display text-lg font-bold text-glacier-700">Para todos os públicos</p>
             <p className="mt-2 text-sm text-steel">Atendemos atacado e varejo. Da sua casa, ao seu negócio.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-glacier-50 px-6 py-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="spec-label text-glacier-500">Quem já comprou</p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-glacier-900">
+            Avaliações no Google
+          </h2>
+          <div className="mt-6 text-3xl text-glacier-900">★★★★★</div>
+          <p className="mt-3 text-steel">
+            Confira o que nossos clientes dizem sobre a gente no Google.
+          </p>
+          
+            href="https://share.google/hcD7YhNA77oqotdjS"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block rounded-full bg-glacier-900 px-6 py-3 font-medium text-white hover:bg-glacier-500"
+          >
+            Ver avaliações no Google
+          </a>
         </div>
       </section>
     </>
