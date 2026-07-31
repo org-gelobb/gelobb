@@ -29,7 +29,15 @@ export default function ContatoPage() {
           <p className="mt-1 font-display text-lg text-glacier-900">(11) 3333-1183</p>
         </div>
         <div className="rounded-2xl border border-glacier-100 p-6">
-                  </a>
+          <p className="spec-label">Instagram</p>
+          
+            href="https://instagram.com/bb_gelo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 block font-display text-lg text-glacier-900 hover:text-glacier-500"
+          >
+            @bb_gelo
+          </a>
         </div>
       </div>
       <div className="mt-14">
