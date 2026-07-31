@@ -97,7 +97,7 @@ export default function ContatoPage() {
           </a>
 
           <a
-            href="https://wa.me/5511947253161"
+            href="https://wa.me/5511965448554"
             target="_blank"
             rel="noopener noreferrer"
             className="group rounded-3xl border border-glacier-100 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-glacier-100"
@@ -109,7 +109,7 @@ export default function ContatoPage() {
               WhatsApp / Telefone
             </p>
             <p className="mt-1 font-display text-lg font-bold text-glacier-900">
-              (11) 94725-3161
+              (11) 96544-8554
             </p>
             <p className="mt-0.5 text-sm text-steel">(11) 3333-1183</p>
           </a>
