@@ -22,7 +22,7 @@ export default function Header() {
 
         <Link
           href="/carrinho"
-          className="flex items-center gap-2 rounded-full border border-glacier-900 px-4 py-2 text-sm font-medium text-glacier-500 hover:bg-glacier-900 hover:text-white transition-colors"
+          className="flex items-center gap-2 rounded-full border border-glacier-900 px-4 py-2 text-sm font-medium text-glacier-900 hover:bg-glacier-100 hover:text-white transition-colors"
         >
           Carrinho
           <span className="spec-label rounded-full bg-glacier-900 px-2 py-0.5 text-glacier-100">
