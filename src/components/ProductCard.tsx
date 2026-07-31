@@ -18,13 +18,13 @@ export default function ProductCard({ produto }: { produto: Produto }) {
   const { adicionar } = useCarrinho();
   const semEstoque = produto.estoque <= 0;
   return (
-    <div className="group flex flex-col rounded-2xl border border-glacier-100 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-glacier-100">
-      <div className="mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-glacier-100 to-glacier-300">
+    <div className="group flex flex-col rounded-3xl border border-glacier-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-glacier-100">
+      <div className="mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-glacier-100 to-glacier-300">
         {produto.imagemUrl ? (
           <img
             src={produto.imagemUrl}
             alt={produto.nome}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <svg viewBox="0 0 64 64" className="h-16 w-16 text-glacier-900/70">
@@ -33,8 +33,8 @@ export default function ProductCard({ produto }: { produto: Produto }) {
           </svg>
         )}
       </div>
-      <p className="spec-label">{produto.unidade}</p>
-      <Link href={`/produtos/${produto.slug}`} className="mt-1 font-display text-lg font-semibold text-glacier-900 hover:text-glacier-100">
+      <p className="text-xs font-semibold uppercase tracking-widest text-glacier-500">{produto.unidade}</p>
+      <Link href={`/produtos/${produto.slug}`} className="mt-1 font-display text-lg font-bold text-glacier-900 hover:text-glacier-500">
         {produto.nome}
       </Link>
       <p className="mt-2 line-clamp-2 text-sm text-steel">{produto.descricao}</p>
@@ -52,7 +52,7 @@ export default function ProductCard({ produto }: { produto: Produto }) {
               unidade: produto.unidade,
             })
           }
-          className="rounded-full bg-glacier-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-glacier-100 disabled:cursor-not-allowed disabled:bg-steel"
+          className="rounded-full bg-glacier-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-glacier-500 disabled:cursor-not-allowed disabled:bg-steel"
         >
           {semEstoque ? "Esgotado" : "Adicionar"}
         </button>
