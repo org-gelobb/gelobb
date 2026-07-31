@@ -2,7 +2,7 @@ export default function ContatoPage() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
       <p className="spec-label text-glacier-500">Contato</p>
-      <h1 className="mt-2 font-display text-4xl font-bold text-glacier-900">Fale com a gente</h1>
+      <h1 className="mt-2 font-display text-4xl font-bold text-glacier-900">Fale conosco </h1>
       <p className="mt-4 text-steel">
         Para pedidos por atacado, entregas recorrentes ou dúvidas, use um dos canais abaixo.
       </p>
@@ -10,7 +10,7 @@ export default function ContatoPage() {
         <div className="rounded-2xl border border-glacier-100 p-6">
           <p className="spec-label">E-mail</p>
           
-            <a href="mailto:gelodobb@gmail.com"
+            href="mailto:gelodobb@gmail.com"
             className="mt-1 block font-display text-lg text-glacier-900 hover:text-glacier-500"
           >
             gelodobb@gmail.com
@@ -19,7 +19,7 @@ export default function ContatoPage() {
         <div className="rounded-2xl border border-glacier-100 p-6">
           <p className="spec-label">WhatsApp / Telefone</p>
           
-            href="https://wa.me/5511947253161"
+            <a href="https://wa.me/5511947253161"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-1 block font-display text-lg text-glacier-900 hover:text-glacier-500"
@@ -31,7 +31,7 @@ export default function ContatoPage() {
         <div className="rounded-2xl border border-glacier-100 p-6">
           <p className="spec-label">Instagram</p>
           
-            href="https://instagram.com/bb_gelo"
+            <a  href="https://instagram.com/bb_gelo"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-1 block font-display text-lg text-glacier-900 hover:text-glacier-500"
