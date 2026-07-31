@@ -27,7 +27,7 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-glacier-100 bg-glacier-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="font-display text-xl font-bold tracking-tightest text-glacier-900">
-          GELO<span className="text-glacier-100"> B&B</span>
+          GELO<span className="text-glacier-900"> B&B</span>
         </Link>
 
         <nav className="hidden gap-8 font-body text-sm font-medium text-frost md:flex">
