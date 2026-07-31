@@ -24,6 +24,7 @@ export default function Footer() {
           <p className="spec-label text-glacier-100">Contato</p>
           <ul className="mt-3 space-y-2 text-sm text-glacier-100">
             <li>gelodobb@gmail.com</li>
+            <li>(11) 96544-8554</li>
             <li>(11) 3333-1183</li>
             <li>
               <a
