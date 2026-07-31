@@ -10,7 +10,7 @@ export default function ContatoPage() {
         <div className="rounded-2xl border border-glacier-100 p-6">
           <p className="spec-label">E-mail</p>
           
-            href="mailto:gelodobb@gmail.com"
+            <a href="mailto:gelodobb@gmail.com"
             className="mt-1 block font-display text-lg text-glacier-900 hover:text-glacier-500"
           >
             gelodobb@gmail.com
