@@ -17,7 +17,7 @@ export default function CheckoutPage() {
     setCarregando(true);
 
     const form = new FormData(e.currentTarget);
-    const payload = {
+    const dadosEndereco = {
       clienteNome: form.get("clienteNome"),
       clienteEmail: form.get("clienteEmail"),
       clienteTelefone: form.get("clienteTelefone"),
@@ -28,6 +28,9 @@ export default function CheckoutPage() {
       cidade: form.get("cidade"),
       estado: form.get("estado"),
       cep: form.get("cep"),
+    };
+    const payload = {
+      ...dadosEndereco,
       itens: itens.map((i) => ({ produtoId: i.produtoId, quantidade: i.quantidade })),
     };
 
@@ -43,6 +46,18 @@ export default function CheckoutPage() {
         setErro(data.erro || "Não foi possível enviar o pedido. Tente novamente.");
         setCarregando(false);
         return;
+      }
+
+      // Guarda o endereço só no navegador do cliente, para a página de
+      // confirmação montar a mensagem do WhatsApp. Não é enviado ao servidor
+      // nem fica acessível por quem apenas tem o link do pedido.
+      try {
+        sessionStorage.setItem(
+          `endereco-pedido-${data.pedidoId}`,
+          JSON.stringify(dadosEndereco)
+        );
+      } catch {
+        // se o navegador bloquear sessionStorage, seguimos sem o endereço na mensagem
       }
 
       limpar();
