@@ -82,7 +82,9 @@ export default function ContatoPage() {
       <FadeInSection>
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           <a
-            href="mailto:gelodobb@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=gelodobb@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group rounded-3xl border border-glacier-100 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-glacier-100"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-glacier-900 text-white transition-colors group-hover:bg-glacier-500">
