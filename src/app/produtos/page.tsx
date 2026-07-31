@@ -14,7 +14,7 @@ export default async function ProdutosPage() {
       <p className="spec-label text-glacier-500">Catálogo</p>
       <h1 className="mt-2 font-display text-4xl font-bold text-glacier-900">Nossos produtos</h1>
       <p className="mt-3 max-w-xl text-steel">
-        Todos os sacos são selados na hora e transportados em caixas térmicas.
+        Todos os sacos são armazenados por no mínimo 24 horas e transportados sob refrigeração.
       </p>
 
       {produtos.length === 0 ? (
