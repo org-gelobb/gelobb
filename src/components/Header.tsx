@@ -31,6 +31,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden gap-8 font-body text-sm font-medium text-frost md:flex">
+          <Link href="/" className="hover:text-glacier-900">Home</Link>
           <Link href="/produtos" className="hover:text-glacier-900">Produtos</Link>
           <Link href="/sobre" className="hover:text-glacier-900">Sobre</Link>
           <Link href="/contato" className="hover:text-glacier-900">Contato</Link>
@@ -61,6 +62,13 @@ export default function Header() {
 
       {menuAberto && (
         <nav className="flex flex-col gap-1 border-t border-glacier-100 bg-glacier-50 px-6 py-4 font-body text-sm font-medium text-frost md:hidden">
+          <Link
+            href="/"
+            onClick={() => setMenuAberto(false)}
+            className="rounded-lg px-3 py-3 hover:bg-glacier-100 hover:text-glacier-900"
+          >
+            Home
+          </Link>
           <Link
             href="/produtos"
             onClick={() => setMenuAberto(false)}
