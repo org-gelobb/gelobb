@@ -98,7 +98,7 @@ export default function ContatoPage() {
           </a>
 
           <a
-            href="https://wa.me/5511965448554"
+            href="https://wa.me/5511949725338"
             target="_blank"
             rel="noopener noreferrer"
             className="group rounded-3xl border border-glacier-100 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-glacier-100"
