@@ -71,7 +71,7 @@ export default function ContatoPage() {
             Contato
           </span>
           <h1 className="mt-3 font-display text-4xl font-bold text-glacier-900 sm:text-5xl">
-            Fale com a gente
+            Fale conosco:
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-steel">
             Para pedidos por atacado, entregas recorrentes ou dúvidas, use um dos canais abaixo.
