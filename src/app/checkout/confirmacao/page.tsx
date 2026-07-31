@@ -1,5 +1,4 @@
 "use client";
-
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -7,6 +6,16 @@ import { formatarPreco } from "@/lib/format";
 
 type ItemResumo = { nome: string; quantidade: number; precoUnitCent: number };
 type Pedido = { id: string; totalCent: number; itens: ItemResumo[] };
+type EnderecoLocal = {
+  clienteNome?: string;
+  endereco?: string;
+  numero?: string;
+  complemento?: string | null;
+  bairro?: string;
+  cidade?: string;
+  estado?: string;
+  cep?: string;
+};
 
 export default function ConfirmacaoPage() {
   return (
@@ -20,6 +29,7 @@ function ConfirmacaoConteudo() {
   const searchParams = useSearchParams();
   const pedidoId = searchParams.get("pedido");
   const [pedido, setPedido] = useState<Pedido | null>(null);
+  const [endereco, setEndereco] = useState<EnderecoLocal | null>(null);
   const [erro, setErro] = useState(false);
 
   useEffect(() => {
@@ -28,6 +38,13 @@ function ConfirmacaoConteudo() {
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setPedido)
       .catch(() => setErro(true));
+
+    try {
+      const salvo = sessionStorage.getItem(`endereco-pedido-${pedidoId}`);
+      if (salvo) setEndereco(JSON.parse(salvo));
+    } catch {
+      // sem endereço local disponível, a mensagem segue sem esse trecho
+    }
   }, [pedidoId]);
 
   if (!pedidoId || erro) {
@@ -44,10 +61,18 @@ function ConfirmacaoConteudo() {
 
   const numeroWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
+  const linhaEndereco = endereco
+    ? `${endereco.endereco}, ${endereco.numero}${
+        endereco.complemento ? ` - ${endereco.complemento}` : ""
+      } - ${endereco.bairro}, ${endereco.cidade}/${endereco.estado} - CEP ${endereco.cep}`
+    : null;
+
   const mensagem = pedido
     ? `Olá! Acabei de fazer o pedido #${pedido.id.slice(-6).toUpperCase()} no site: ${pedido.itens
         .map((i) => `${i.quantidade}x ${i.nome}`)
-        .join(", ")}. Total: ${formatarPreco(pedido.totalCent)}. Gostaria de combinar o pagamento e a entrega.`
+        .join(", ")}. Total: ${formatarPreco(pedido.totalCent)}.${
+        linhaEndereco ? ` Endereço de entrega: ${linhaEndereco}.` : ""
+      } Gostaria de combinar o pagamento e a entrega.`
     : "";
 
   const linkWhatsapp = numeroWhatsapp
@@ -62,7 +87,6 @@ function ConfirmacaoConteudo() {
         Este site ainda não processa pagamento online. Envie a mensagem abaixo para a gente
         combinar a forma de pagamento e a entrega.
       </p>
-
       {pedido && (
         <div className="mt-8 rounded-2xl border border-glacier-100 p-5 text-left">
           <p className="spec-label">Pedido #{pedido.id.slice(-6).toUpperCase()}</p>
@@ -76,9 +100,14 @@ function ConfirmacaoConteudo() {
             <span>Total</span>
             <span className="font-mono">{formatarPreco(pedido.totalCent)}</span>
           </div>
+          {linhaEndereco && (
+            <div className="mt-3 border-t border-glacier-100 pt-3 text-sm text-steel">
+              <span className="spec-label">Entrega</span>
+              <p className="mt-1">{linhaEndereco}</p>
+            </div>
+          )}
         </div>
       )}
-
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         {linkWhatsapp && (
           <a
