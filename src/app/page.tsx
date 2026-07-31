@@ -107,8 +107,6 @@ export default function HomePage() {
       >
         <div className="absolute inset-0 bg-glacier-900/65" />
         <div className="relative mx-auto max-w-3xl px-6 py-24 text-white">
-          <span className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-glacier-100 backdrop-blur">
-            Gelo B&B
           </span>
           <h1 className="mt-6 font-display text-5xl font-bold leading-tight sm:text-6xl">
             Não é só gelo.
@@ -130,7 +128,7 @@ export default function HomePage() {
               href="/contato"
               className="rounded-full border border-white/60 px-8 py-4 font-medium text-white transition-colors hover:bg-white/10"
             >
-              Falar com a gente
+              Fale conosco
             </Link>
           </div>
         </div>
