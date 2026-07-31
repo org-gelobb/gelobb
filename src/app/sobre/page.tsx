@@ -18,7 +18,7 @@ export default function SobrePage() {
 
       <div className="prose prose-neutral mt-8 max-w-none text-steel">
         <p>
-          Começamos filtrando a água para remover cloro, sedimentos e qualquer impuresa que possa
+          Começamos filtrando a água para remover cloro, sedimentos e qualquer impureza que possa
           interferir no consumo. Em seguida, ela passa por um processo de congelamento
           direcional e lento, que expulsa o ar de dentro do cubo enquanto ele congela de fora para dentro.
         </p>
