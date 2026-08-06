@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { forwardRef, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCarrinho } from "@/components/CartContext";
 import { formatarPreco } from "@/lib/format";
@@ -10,6 +10,41 @@ export default function CheckoutPage() {
   const router = useRouter();
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [buscandoCep, setBuscandoCep] = useState(false);
+  const [erroCep, setErroCep] = useState<string | null>(null);
+
+  const enderecoRef = useRef<HTMLInputElement>(null);
+  const numeroRef = useRef<HTMLInputElement>(null);
+  const bairroRef = useRef<HTMLInputElement>(null);
+  const cidadeRef = useRef<HTMLInputElement>(null);
+  const estadoRef = useRef<HTMLInputElement>(null);
+
+  async function buscarCep(cepDigitado: string) {
+    const cepLimpo = cepDigitado.replace(/\D/g, "");
+    if (cepLimpo.length !== 8) return;
+
+    setErroCep(null);
+    setBuscandoCep(true);
+    try {
+      const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+      const data = await res.json();
+
+      if (data.erro) {
+        setErroCep("CEP não encontrado. Preencha o endereço manualmente.");
+        return;
+      }
+
+      if (enderecoRef.current) enderecoRef.current.value = data.logradouro || "";
+      if (bairroRef.current) bairroRef.current.value = data.bairro || "";
+      if (cidadeRef.current) cidadeRef.current.value = data.localidade || "";
+      if (estadoRef.current) estadoRef.current.value = data.uf || "";
+      numeroRef.current?.focus();
+    } catch {
+      setErroCep("Não foi possível buscar o CEP agora. Preencha manualmente.");
+    } finally {
+      setBuscandoCep(false);
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,7 +52,7 @@ export default function CheckoutPage() {
     setCarregando(true);
 
     const form = new FormData(e.currentTarget);
-    const payload = {
+    const dadosEndereco = {
       clienteNome: form.get("clienteNome"),
       clienteEmail: form.get("clienteEmail"),
       clienteTelefone: form.get("clienteTelefone"),
@@ -28,6 +63,9 @@ export default function CheckoutPage() {
       cidade: form.get("cidade"),
       estado: form.get("estado"),
       cep: form.get("cep"),
+    };
+    const payload = {
+      ...dadosEndereco,
       itens: itens.map((i) => ({ produtoId: i.produtoId, quantidade: i.quantidade })),
     };
 
@@ -43,6 +81,15 @@ export default function CheckoutPage() {
         setErro(data.erro || "Não foi possível enviar o pedido. Tente novamente.");
         setCarregando(false);
         return;
+      }
+
+      try {
+        sessionStorage.setItem(
+          `endereco-pedido-${data.pedidoId}`,
+          JSON.stringify(dadosEndereco)
+        );
+      } catch {
+        // se o navegador bloquear sessionStorage, seguimos sem o endereço na mensagem
       }
 
       limpar();
@@ -87,13 +134,25 @@ export default function CheckoutPage() {
         <Campo label="Nome completo" name="clienteNome" required className="sm:col-span-2" />
         <Campo label="E-mail" name="clienteEmail" type="email" required />
         <Campo label="Telefone / WhatsApp" name="clienteTelefone" required />
-        <Campo label="Endereço" name="endereco" required className="sm:col-span-2" />
-        <Campo label="Número" name="numero" required />
+
+        <div className="sm:col-span-2">
+          <Campo
+            label="CEP"
+            name="cep"
+            required
+            placeholder="00000-000"
+            onBlur={(e) => buscarCep(e.target.value)}
+          />
+          {buscandoCep && <p className="mt-1 text-xs text-steel">Buscando endereço...</p>}
+          {erroCep && <p className="mt-1 text-xs text-red-600">{erroCep}</p>}
+        </div>
+
+        <Campo ref={enderecoRef} label="Endereço" name="endereco" required className="sm:col-span-2" />
+        <Campo ref={numeroRef} label="Número" name="numero" required />
         <Campo label="Complemento" name="complemento" />
-        <Campo label="Bairro" name="bairro" required />
-        <Campo label="Cidade" name="cidade" required />
-        <Campo label="Estado (UF)" name="estado" required maxLength={2} placeholder="SP" />
-        <Campo label="CEP" name="cep" required placeholder="00000-000" />
+        <Campo ref={bairroRef} label="Bairro" name="bairro" required />
+        <Campo ref={cidadeRef} label="Cidade" name="cidade" required />
+        <Campo ref={estadoRef} label="Estado (UF)" name="estado" required maxLength={2} placeholder="SP" />
 
         {erro && <p className="sm:col-span-2 text-sm text-red-600">{erro}</p>}
 
@@ -109,31 +168,23 @@ export default function CheckoutPage() {
   );
 }
 
-function Campo({
-  label,
-  name,
-  type = "text",
-  required,
-  className,
-  ...rest
-}: {
+type CampoProps = {
   label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
   className?: string;
-  [key: string]: unknown;
-}) {
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "className">;
+
+const Campo = forwardRef<HTMLInputElement, CampoProps>(function Campo(
+  { label, className, ...rest },
+  ref
+) {
   return (
     <label className={`block text-sm ${className || ""}`}>
       <span className="text-frost">{label}</span>
       <input
-        name={name}
-        type={type}
-        required={required}
+        ref={ref}
         {...rest}
         className="mt-1 w-full rounded-lg border border-glacier-100 px-3 py-2 focus:border-glacier-500"
       />
     </label>
   );
-}
+});
