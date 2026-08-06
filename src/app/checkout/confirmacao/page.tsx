@@ -1,5 +1,4 @@
 "use client";
-
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -7,6 +6,17 @@ import { formatarPreco } from "@/lib/format";
 
 type ItemResumo = { nome: string; quantidade: number; precoUnitCent: number };
 type Pedido = { id: string; totalCent: number; itens: ItemResumo[] };
+type EnderecoLocal = {
+  clienteNome?: string;
+  endereco?: string;
+  numero?: string;
+  complemento?: string | null;
+  bairro?: string;
+  cidade?: string;
+  estado?: string;
+  cep?: string;
+  formaPagamento?: string;
+};
 
 export default function ConfirmacaoPage() {
   return (
@@ -20,6 +30,7 @@ function ConfirmacaoConteudo() {
   const searchParams = useSearchParams();
   const pedidoId = searchParams.get("pedido");
   const [pedido, setPedido] = useState<Pedido | null>(null);
+  const [endereco, setEndereco] = useState<EnderecoLocal | null>(null);
   const [erro, setErro] = useState(false);
 
   useEffect(() => {
@@ -28,6 +39,13 @@ function ConfirmacaoConteudo() {
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setPedido)
       .catch(() => setErro(true));
+
+    try {
+      const salvo = sessionStorage.getItem(`endereco-pedido-${pedidoId}`);
+      if (salvo) setEndereco(JSON.parse(salvo));
+    } catch {
+      // sem dados locais disponíveis, a mensagem segue sem esse trecho
+    }
   }, [pedidoId]);
 
   if (!pedidoId || erro) {
@@ -44,10 +62,28 @@ function ConfirmacaoConteudo() {
 
   const numeroWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
+  const linhaEndereco = endereco
+    ? `${endereco.endereco}, ${endereco.numero}${
+        endereco.complemento ? ` - ${endereco.complemento}` : ""
+      } - ${endereco.bairro}, ${endereco.cidade}/${endereco.estado} - CEP ${endereco.cep}`
+    : null;
+
+  const linhaSeparadora = "————————————————";
+
   const mensagem = pedido
-    ? `Olá! Acabei de fazer o pedido #${pedido.id.slice(-6).toUpperCase()} no site: ${pedido.itens
-        .map((i) => `${i.quantidade}x ${i.nome}`)
-        .join(", ")}. Total: ${formatarPreco(pedido.totalCent)}. Gostaria de combinar o pagamento e a entrega.`
+    ? [
+        `Olá! Acabei de fazer o pedido #${pedido.id.slice(-6).toUpperCase()} no site:`,
+        pedido.itens.map((i) => `${i.quantidade}x ${i.nome}`).join(", ") + ".",
+        linhaSeparadora,
+        `Total: ${formatarPreco(pedido.totalCent)}`,
+        `Forma de pagamento: ${endereco?.formaPagamento || "(a combinar)"}`,
+        linhaSeparadora,
+        linhaEndereco ? `Endereço de entrega: ${linhaEndereco}` : null,
+        "",
+        "Gostaria de combinar o pagamento e a entrega.",
+      ]
+        .filter((linha) => linha !== null)
+        .join("\n")
     : "";
 
   const linkWhatsapp = numeroWhatsapp
@@ -60,9 +96,8 @@ function ConfirmacaoConteudo() {
       <h1 className="mt-2 font-display text-3xl font-bold text-glacier-900">Recebemos seu pedido 🧊</h1>
       <p className="mt-4 text-steel">
         Este site ainda não processa pagamento online. Envie a mensagem abaixo para a gente
-        combinar a forma de pagamento e a entrega.
+        combinar o pagamento e a entrega.
       </p>
-
       {pedido && (
         <div className="mt-8 rounded-2xl border border-glacier-100 p-5 text-left">
           <p className="spec-label">Pedido #{pedido.id.slice(-6).toUpperCase()}</p>
@@ -76,9 +111,20 @@ function ConfirmacaoConteudo() {
             <span>Total</span>
             <span className="font-mono">{formatarPreco(pedido.totalCent)}</span>
           </div>
+          {endereco?.formaPagamento && (
+            <div className="mt-3 border-t border-glacier-100 pt-3 text-sm">
+              <span className="spec-label">Pagamento</span>
+              <p className="mt-1 text-steel">{endereco.formaPagamento}</p>
+            </div>
+          )}
+          {linhaEndereco && (
+            <div className="mt-3 border-t border-glacier-100 pt-3 text-sm text-steel">
+              <span className="spec-label">Entrega</span>
+              <p className="mt-1">{linhaEndereco}</p>
+            </div>
+          )}
         </div>
       )}
-
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         {linkWhatsapp && (
           <a
