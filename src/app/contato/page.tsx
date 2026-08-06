@@ -132,7 +132,7 @@ export default function ContatoPage() {
             R. Conselheiro Nébias, 219 - Campos Elíseos, São Paulo - SP, 01203-001
           </p>
           <a
-            href="https://share.google/hcD7YhNA77oqotdjS"
+            href="google.com/maps?rlz=1C1VDKB_pt-PTBR1155BR1155&gs_lcrp=EgZjaHJvbWUqCAgCEEUYJxg7MgYIABBFGEEyBggBEEUYOTIICAIQRRgnGDsyBggDEEUYOzIGCAQQRRg8MgYIBRBFGDwyBggGEEUYQTIGCAcQRRg90gEIMzAzOWowajSoAgCwAgE&um=1&ie=UTF-8&fb=1&gl=br&sa=X&geocode=KdvjV1IAWc6UMdP9Y50sX1Kf&daddr=R.+Conselheiro+Nébias,+219+-+Campos+Elíseos,+São+Paulo+-+SP,+01203-001"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
