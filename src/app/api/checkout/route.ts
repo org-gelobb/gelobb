@@ -2,25 +2,22 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkoutSchema } from "@/lib/validations";
 import { limitarTaxa, obterIpCliente } from "@/lib/rate-limit";
-
 export async function POST(req: NextRequest) {
   // Limita tentativas por IP para evitar abuso (ex: criação em massa de pedidos falsos)
   const ip = obterIpCliente(req.headers);
-  const { permitido } = limitarTaxa(`checkout:${ip}`, 10, 10 * 60 * 1000);
+  const { permitido } = limitarTaxa(checkout:${ip}, 10, 10 * 60 * 1000);
   if (!permitido) {
     return NextResponse.json(
       { erro: "Muitas tentativas. Aguarde alguns minutos e tente novamente." },
       { status: 429 }
     );
   }
-
   let body: unknown;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ erro: "Corpo da requisição inválido." }, { status: 400 });
   }
-
   const parsed = checkoutSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -29,7 +26,6 @@ export async function POST(req: NextRequest) {
     );
   }
   const dados = parsed.data;
-
   // IMPORTANTE: nunca confiamos no preço que vem do navegador. Buscamos os
   // produtos reais no banco e recalculamos o total no servidor, para que
   // ninguém consiga manipular o preço alterando o JavaScript do site.
@@ -37,24 +33,21 @@ export async function POST(req: NextRequest) {
   const produtos = await prisma.produto.findMany({
     where: { id: { in: idsProdutos }, ativo: true },
   });
-
   const mapaProdutos = new Map(produtos.map((p) => [p.id, p]));
-
   let totalCent = 0;
   const itensParaCriar: { produtoId: string; quantidade: number; precoUnitCent: number }[] = [];
   const resumoItens: string[] = [];
-
   for (const item of dados.itens) {
     const produto = mapaProdutos.get(item.produtoId);
     if (!produto) {
       return NextResponse.json(
-        { erro: `Produto indisponível no pedido (id: ${item.produtoId}).` },
+        { erro: Produto indisponível no pedido (id: ${item.produtoId}). },
         { status: 400 }
       );
     }
     if (produto.estoque < item.quantidade) {
       return NextResponse.json(
-        { erro: `Estoque insuficiente para "${produto.nome}".` },
+        { erro: Estoque insuficiente para "${produto.nome}". },
         { status: 400 }
       );
     }
@@ -64,9 +57,8 @@ export async function POST(req: NextRequest) {
       quantidade: item.quantidade,
       precoUnitCent: produto.precoCent,
     });
-    resumoItens.push(`${item.quantidade}x ${produto.nome}`);
+    resumoItens.push(${item.quantidade}x ${produto.nome});
   }
-
   try {
     // Cria o pedido como PENDENTE. Não há pagamento automático - o pagamento
     // é combinado depois, por WhatsApp ou e-mail, entre você e o cliente.
@@ -90,17 +82,14 @@ export async function POST(req: NextRequest) {
           itens: { create: itensParaCriar },
         },
       });
-
       for (const item of itensParaCriar) {
         await tx.produto.update({
           where: { id: item.produtoId },
           data: { estoque: { decrement: item.quantidade } },
         });
       }
-
       return criado;
     });
-
     return NextResponse.json({
       pedidoId: pedido.id,
       resumoItens,
