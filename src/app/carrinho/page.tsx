@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { useCarrinho } from "@/components/CartContext";
 import { formatarPreco } from "@/lib/format";
@@ -27,12 +26,15 @@ export default function CarrinhoPage() {
       <h1 className="font-display text-3xl font-bold text-glacier-900">Seu carrinho</h1>
       <div className="mt-8 divide-y divide-glacier-100 rounded-2xl border border-glacier-100">
         {itens.map((item) => (
-          <div key={item.produtoId} className="flex items-center justify-between gap-4 p-5">
-            <div>
-              <p className="font-display font-semibold text-glacier-900">{item.nome}</p>
+          <div
+            key={item.produtoId}
+            className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <div className="min-w-0 flex-1 pr-2">
+              <p className="font-display font-semibold text-glacier-900 break-words">{item.nome}</p>
               <p className="spec-label">{item.unidade}</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-shrink-0 items-center gap-3">
               <input
                 type="number"
                 min={1}
