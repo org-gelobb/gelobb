@@ -1,116 +1,197 @@
-import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { checkoutSchema } from "@/lib/validations";
-import { limitarTaxa, obterIpCliente } from "@/lib/rate-limit";
+"use client";
 
-export async function POST(req: NextRequest) {
-  // Limita tentativas por IP para evitar abuso (ex: criação em massa de pedidos falsos)
-  const ip = obterIpCliente(req.headers);
-  const { permitido } = limitarTaxa(`checkout:${ip}`, 10, 10 * 60 * 1000);
-  if (!permitido) {
-    return NextResponse.json(
-      { erro: "Muitas tentativas. Aguarde alguns minutos e tente novamente." },
-      { status: 429 }
-    );
-  }
+import { forwardRef, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCarrinho } from "@/components/CartContext";
+import { formatarPreco } from "@/lib/format";
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ erro: "Corpo da requisição inválido." }, { status: 400 });
-  }
+export default function CheckoutPage() {
+  const { itens, totalCent, limpar } = useCarrinho();
+  const router = useRouter();
+  const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const [buscandoCep, setBuscandoCep] = useState(false);
+  const [erroCep, setErroCep] = useState<string | null>(null);
 
-  const parsed = checkoutSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json(
-      { erro: "Dados inválidos.", detalhes: parsed.error.flatten() },
-      { status: 400 }
-    );
-  }
-  const dados = parsed.data;
+  const enderecoRef = useRef<HTMLInputElement>(null);
+  const numeroRef = useRef<HTMLInputElement>(null);
+  const bairroRef = useRef<HTMLInputElement>(null);
+  const cidadeRef = useRef<HTMLInputElement>(null);
+  const estadoRef = useRef<HTMLInputElement>(null);
 
-  // IMPORTANTE: nunca confiamos no preço que vem do navegador. Buscamos os
-  // produtos reais no banco e recalculamos o total no servidor, para que
-  // ninguém consiga manipular o preço alterando o JavaScript do site.
-  const idsProdutos = dados.itens.map((i) => i.produtoId);
-  const produtos = await prisma.produto.findMany({
-    where: { id: { in: idsProdutos }, ativo: true },
-  });
+  async function buscarCep(cepDigitado: string) {
+    const cepLimpo = cepDigitado.replace(/\D/g, "");
+    if (cepLimpo.length !== 8) return;
 
-  const mapaProdutos = new Map(produtos.map((p) => [p.id, p]));
+    setErroCep(null);
+    setBuscandoCep(true);
+    try {
+      const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+      const data = await res.json();
 
-  let totalCent = 0;
-  const itensParaCriar: { produtoId: string; quantidade: number; precoUnitCent: number }[] = [];
-  const resumoItens: string[] = [];
-
-  for (const item of dados.itens) {
-    const produto = mapaProdutos.get(item.produtoId);
-    if (!produto) {
-      return NextResponse.json(
-        { erro: `Produto indisponível no pedido (id: ${item.produtoId}).` },
-        { status: 400 }
-      );
-    }
-    if (produto.estoque < item.quantidade) {
-      return NextResponse.json(
-        { erro: `Estoque insuficiente para "${produto.nome}".` },
-        { status: 400 }
-      );
-    }
-    totalCent += produto.precoCent * item.quantidade;
-    itensParaCriar.push({
-      produtoId: produto.id,
-      quantidade: item.quantidade,
-      precoUnitCent: produto.precoCent,
-    });
-    resumoItens.push(`${item.quantidade}x ${produto.nome}`);
-  }
-
-  try {
-    // Cria o pedido como PENDENTE. Não há pagamento automático - o pagamento
-    // é combinado depois, por WhatsApp ou e-mail, entre você e o cliente.
-    // O estoque já é reservado (debitado) na criação do pedido, para evitar
-    // vender o mesmo item duas vezes para clientes diferentes enquanto o
-    // combinado de pagamento acontece.
-    const pedido = await prisma.$transaction(async (tx) => {
-      const criado = await tx.pedido.create({
-        data: {
-          clienteNome: dados.clienteNome,
-          clienteEmail: dados.clienteEmail,
-          clienteTelefone: dados.clienteTelefone,
-          endereco: dados.endereco,
-          numero: dados.numero,
-          complemento: dados.complemento || null,
-          bairro: dados.bairro,
-          cidade: dados.cidade,
-          estado: dados.estado.toUpperCase(),
-          cep: dados.cep,
-          totalCent,
-          itens: { create: itensParaCriar },
-        },
-      });
-
-      for (const item of itensParaCriar) {
-        await tx.produto.update({
-          where: { id: item.produtoId },
-          data: { estoque: { decrement: item.quantidade } },
-        });
+      if (data.erro) {
+        setErroCep("CEP não encontrado. Preencha o endereço manualmente.");
+        return;
       }
 
-      return criado;
-    });
+      if (enderecoRef.current) enderecoRef.current.value = data.logradouro || "";
+      if (bairroRef.current) bairroRef.current.value = data.bairro || "";
+      if (cidadeRef.current) cidadeRef.current.value = data.localidade || "";
+      if (estadoRef.current) estadoRef.current.value = data.uf || "";
+      numeroRef.current?.focus();
+    } catch {
+      setErroCep("Não foi possível buscar o CEP agora. Preencha manualmente.");
+    } finally {
+      setBuscandoCep(false);
+    }
+  }
 
-    return NextResponse.json({
-      pedidoId: pedido.id,
-      resumoItens,
-      totalCent,
-    });
-  } catch (erro) {
-    console.error("Erro ao criar pedido:", erro);
-    return NextResponse.json(
-      { erro: "Não foi possível registrar o pedido. Tente novamente em instantes." },
-      { status: 500 }
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setErro(null);
+    setCarregando(true);
+
+    const form = new FormData(e.currentTarget);
+    const dadosEndereco = {
+      clienteNome: form.get("clienteNome"),
+      clienteEmail: form.get("clienteEmail"),
+      clienteTelefone: form.get("clienteTelefone"),
+      endereco: form.get("endereco"),
+      numero: form.get("numero"),
+      complemento: form.get("complemento") || null,
+      bairro: form.get("bairro"),
+      cidade: form.get("cidade"),
+      estado: form.get("estado"),
+      cep: form.get("cep"),
+    };
+    const payload = {
+      ...dadosEndereco,
+      itens: itens.map((i) => ({ produtoId: i.produtoId, quantidade: i.quantidade })),
+    };
+
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErro(data.erro || "Não foi possível enviar o pedido. Tente novamente.");
+        setCarregando(false);
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(
+          `endereco-pedido-${data.pedidoId}`,
+          JSON.stringify(dadosEndereco)
+        );
+      } catch {
+        // se o navegador bloquear sessionStorage, seguimos sem o endereço na mensagem
+      }
+
+      limpar();
+      router.push(`/checkout/confirmacao?pedido=${data.pedidoId}`);
+    } catch {
+      setErro("Falha de conexão. Verifique sua internet e tente novamente.");
+      setCarregando(false);
+    }
+  }
+
+  if (itens.length === 0) {
+    return (
+      <section className="mx-auto max-w-xl px-6 py-24 text-center">
+        <h1 className="font-display text-2xl font-bold text-glacier-900">Seu carrinho está vazio</h1>
+        <p className="mt-2 text-steel">Volte aos produtos para adicionar itens antes do check-in.</p>
+      </section>
     );
   }
+
+  return (
+    <section className="mx-auto max-w-3xl px-6 py-16">
+      <h1 className="font-display text-3xl font-bold text-glacier-900">Finalizar pedido</h1>
+      <p className="mt-2 text-sm text-steel">
+        Não há pagamento online neste site. Depois de enviar o pedido, você combina a forma de
+        pagamento diretamente com a gente pelo WhatsApp ou e-mail.
+      </p>
+
+      <div className="mt-6 rounded-2xl border border-glacier-100 p-5">
+        {itens.map((i) => (
+          <div key={i.produtoId} className="flex justify-between py-1 text-sm">
+            <span>{i.quantidade}x {i.nome}</span>
+            <span className="font-mono">{formatarPreco(i.precoCent * i.quantidade)}</span>
+          </div>
+        ))}
+        <div className="mt-3 flex justify-between border-t border-glacier-100 pt-3 font-medium">
+          <span>Total estimado</span>
+          <span className="font-mono">{formatarPreco(totalCent)}</span>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-8 grid gap-4 sm:grid-cols-2">
+        <Campo label="Nome completo" name="clienteNome" required className="sm:col-span-2" />
+        <Campo label="E-mail" name="clienteEmail" type="email" required />
+        <Campo label="Telefone / WhatsApp" name="clienteTelefone" required />
+
+        <div className="sm:col-span-2">
+          <Campo
+            label="CEP"
+            name="cep"
+            required
+            placeholder="00000-000"
+            onBlur={(e: React.FocusEvent<HTMLInputElement>) => buscarCep(e.target.value)}
+          />
+          {buscandoCep && <p className="mt-1 text-xs text-steel">Buscando endereço...</p>}
+          {erroCep && <p className="mt-1 text-xs text-red-600">{erroCep}</p>}
+        </div>
+
+        <Campo ref={enderecoRef} label="Endereço" name="endereco" required className="sm:col-span-2" />
+        <Campo ref={numeroRef} label="Número" name="numero" required />
+        <Campo label="Complemento" name="complemento" />
+        <Campo ref={bairroRef} label="Bairro" name="bairro" required />
+        <Campo ref={cidadeRef} label="Cidade" name="cidade" required />
+        <Campo ref={estadoRef} label="Estado (UF)" name="estado" required maxLength={2} placeholder="SP" />
+
+        {erro && <p className="sm:col-span-2 text-sm text-red-600">{erro}</p>}
+
+        <button
+          type="submit"
+          disabled={carregando}
+          className="sm:col-span-2 mt-2 rounded-full bg-glacier-900 py-4 font-medium text-white hover:bg-glacier-500 disabled:opacity-60"
+        >
+          {carregando ? "Enviando pedido..." : "Enviar pedido"}
+        </button>
+      </form>
+    </section>
+  );
 }
+
+type CampoProps = {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  className?: string;
+  [key: string]: unknown;
+};
+
+const Campo = forwardRef<HTMLInputElement, CampoProps>(function Campo(
+  { label, name, type = "text", required, className, ...rest },
+  ref
+) {
+  return (
+    <label className={`block text-sm ${className || ""}`}>
+      <span className="text-frost">{label}</span>
+      <input
+        ref={ref}
+        name={name}
+        type={type}
+        required={required}
+        {...rest}
+        className="mt-1 w-full rounded-lg border border-glacier-100 px-3 py-2 focus:border-glacier-500"
+      />
+    </label>
+  );
+});
