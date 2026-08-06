@@ -39,7 +39,6 @@ export async function POST(req: NextRequest) {
   });
 
   const mapaProdutos = new Map(produtos.map((p) => [p.id, p]));
-
   let totalCent = 0;
   const itensParaCriar: { produtoId: string; quantidade: number; precoUnitCent: number }[] = [];
   const resumoItens: string[] = [];
@@ -90,14 +89,12 @@ export async function POST(req: NextRequest) {
           itens: { create: itensParaCriar },
         },
       });
-
       for (const item of itensParaCriar) {
         await tx.produto.update({
           where: { id: item.produtoId },
           data: { estoque: { decrement: item.quantidade } },
         });
       }
-
       return criado;
     });
 
