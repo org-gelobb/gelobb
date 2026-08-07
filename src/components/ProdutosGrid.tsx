@@ -106,7 +106,7 @@ export default function ProdutosGrid({ produtos }: { produtos: Produto[] }) {
         <p className="mt-12 text-center text-steel">Nenhum produto disponível no momento.</p>
       ) : (
         <FadeInSection>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
             {produtosOrdenados.map((p) => (
               <ProductCard key={p.id} produto={p} />
             ))}
