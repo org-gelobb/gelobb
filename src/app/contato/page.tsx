@@ -80,7 +80,7 @@ export default function ContatoPage() {
       <FadeInSection>
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=gelodobb@gmail.com"
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gelodobb@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
             className="group rounded-3xl border border-glacier-100 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-glacier-100"
@@ -97,7 +97,7 @@ export default function ContatoPage() {
           </a>
 
           
-            href="https://wa.me/5511949725338"
+            <a href="https://wa.me/5511949725338"
             target="_blank"
             rel="noopener noreferrer"
             className="group rounded-3xl border border-glacier-100 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-glacier-100"
@@ -131,7 +131,7 @@ export default function ContatoPage() {
             R. Conselheiro Nébias, 219 - Campos Elíseos, São Paulo - SP, 01203-001
           </p>
           
-            href="https://www.google.com/maps/dir//Gelo+B%26B,+R.+Conselheiro+N%C3%A9bias,+219+-+Campos+El%C3%ADseos,+S%C3%A3o+Paulo+-+SP,+01203-001/@-23.5407048,-46.6419712,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x94ce59005257e3db:0x9f525f2c9d63fdd3!2m2!1d-46.6419179!2d-23.5405133?entry=ttu&g_ep=EgoyMDI2MDgwMy4wIKXMDSoASAFQAw%3D%3D"
+            <a href="https://www.google.com/maps/dir//Gelo+B%26B,+R.+Conselheiro+N%C3%A9bias,+219+-+Campos+El%C3%ADseos,+S%C3%A3o+Paulo+-+SP,+01203-001/@-23.5407048,-46.6419712,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x94ce59005257e3db:0x9f525f2c9d63fdd3!2m2!1d-46.6419179!2d-23.5405133?entry=ttu&g_ep=EgoyMDI2MDgwMy4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
