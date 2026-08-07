@@ -135,6 +135,39 @@ export default function HomePage() {
 
       <section className="bg-white px-6 py-24">
         <FadeInSection>
+          <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
+            <div className="overflow-hidden rounded-3xl">
+              <img
+                src="/gelo.site.jpg"
+                alt="Gelo em Cubo Cristal"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-widest text-glacier-500">
+                Nosso destaque
+              </span>
+              <h2 className="mt-3 font-display text-3xl font-bold text-glacier-900 sm:text-4xl">
+                Gelo em Cubo Cristal
+              </h2>
+              <p className="mt-4 text-steel leading-relaxed">
+                Produzido com água triplamente filtrada e congelamento lento e direcional,
+                que expulsa o ar de dentro do cubo. O resultado é um gelo transparente, mais
+                denso, que derrete devagar e não dilui sua bebida.
+              </p>
+              <Link
+                href="/produtos"
+                className="mt-6 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
+              >
+                Ver todos os produtos
+              </Link>
+            </div>
+          </div>
+        </FadeInSection>
+      </section>
+
+      <section className="bg-white px-6 py-24">
+        <FadeInSection>
           <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
             <div className="rounded-3xl border border-glacier-100 bg-glacier-50 p-10 text-center shadow-sm">
               <ContadorAnimado valorFinal={500} sufixo="clientes atendidos" />
@@ -207,7 +240,7 @@ export default function HomePage() {
               Confira o que nossos clientes dizem sobre a gente no Google.
             </p>
             <a
-              href="https://www.google.com/search?q=gelo+b%26b&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyDAgFECMYJxjqAhjwBTIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQs2ODk1MDY2ajBqN6gCCLACAfEF1Wa4J1gGjlU&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
+              href="https://share.google/hcD7YhNA77oqotdjS"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
