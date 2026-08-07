@@ -1,5 +1,4 @@
 "use client";
-
 import Link from "next/link";
 import { useCarrinho } from "@/components/CartContext";
 import { formatarPreco } from "@/lib/format";
@@ -27,27 +26,45 @@ export default function CarrinhoPage() {
       <h1 className="font-display text-3xl font-bold text-glacier-900">Seu carrinho</h1>
       <div className="mt-8 divide-y divide-glacier-100 rounded-2xl border border-glacier-100">
         {itens.map((item) => (
-          <div key={item.produtoId} className="flex items-center justify-between gap-4 p-5">
-            <div>
-              <p className="font-display font-semibold text-glacier-900">{item.nome}</p>
+          <div key={item.produtoId} className="flex flex-col gap-3 p-5">
+            <div className="min-w-0">
+              <p className="font-display font-semibold text-glacier-900 break-words text-sm sm:text-base">
+                {item.nome}
+              </p>
               <p className="spec-label">{item.unidade}</p>
             </div>
-            <div className="flex items-center gap-3">
-              <input
-                type="number"
-                min={1}
-                max={500}
-                value={item.quantidade}
-                onChange={(e) => atualizarQuantidade(item.produtoId, Number(e.target.value))}
-                className="w-16 rounded-lg border border-glacier-100 px-2 py-1 text-center font-mono"
-              />
-              <span className="w-24 text-right font-mono text-glacier-900">
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-1 rounded-full border border-glacier-100 p-1">
+                <button
+                  type="button"
+                  onClick={() => atualizarQuantidade(item.produtoId, item.quantidade - 1)}
+                  aria-label={`Diminuir quantidade de ${item.nome}`}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-lg font-medium text-glacier-900 hover:bg-glacier-100"
+                >
+                  −
+                </button>
+                <span className="w-8 text-center font-mono text-sm text-glacier-900">
+                  {item.quantidade}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => atualizarQuantidade(item.produtoId, item.quantidade + 1)}
+                  aria-label={`Aumentar quantidade de ${item.nome}`}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-lg font-medium text-glacier-900 hover:bg-glacier-100"
+                >
+                  +
+                </button>
+              </div>
+
+              <span className="font-mono text-sm text-glacier-900 sm:text-base">
                 {formatarPreco(item.precoCent * item.quantidade)}
               </span>
+
               <button
                 onClick={() => remover(item.produtoId)}
                 aria-label={`Remover ${item.nome}`}
-                className="text-steel hover:text-red-500"
+                className="text-sm text-steel hover:text-red-500"
               >
                 Remover
               </button>
