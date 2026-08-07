@@ -85,7 +85,7 @@ function IconeCheck() {
 function IconeCoracaoCheio() {
   return (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
-      <path d="M12 20s-7-4.35-9.5-8.5C.7 8.2 2 4.5 5.5 4.5c2 0 3.3 1.2 4 2.3.7-1.1 2-2.3 4-2.3 3.5 0 4.8 3.7 3 7C19 15.65 12 20 12 20z" />
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
     </svg>
   );
 }
@@ -209,7 +209,7 @@ export default function HomePage() {
               Confira o que nossos clientes dizem sobre a gente no Google.
             </p>
             
-              <a href="https://www.google.com/search?q=gelo+b%26b&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyDAgFECMYJxjqAhjwBTIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQs2ODk1MDY2ajBqN6gCCLACAfEF1Wa4J1gGjlU&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
+             <a href="https://www.google.com/search?q=gelo+b%26b&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyDAgFECMYJxjqAhjwBTIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQs2ODk1MDY2ajBqN6gCCLACAfEF1Wa4J1gGjlU&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
