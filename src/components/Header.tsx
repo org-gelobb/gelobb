@@ -19,6 +19,13 @@ function IconeFechar() {
   );
 }
 
+const LINKS_NAV = [
+  { href: "/", label: "Home" },
+  { href: "/produtos", label: "Produtos" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/contato", label: "Contato" },
+];
+
 export default function Header() {
   const { totalItens } = useCarrinho();
   const [menuAberto, setMenuAberto] = useState(false);
@@ -26,15 +33,21 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-glacier-100 bg-glacier-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-display text-xl font-bold tracking-tightest text-glacier-900">
-          GELO<span className="text-glacier-700"> B&B</span>
+        <Link href="/" className="flex items-center">
+          <img src="/logo-gelo-bb.png" alt="Gelo B&B" className="h-12 w-auto" />
         </Link>
 
         <nav className="hidden gap-8 font-body text-sm font-medium text-frost md:flex">
-          <Link href="/" className="hover:text-glacier-900">Home</Link>
-          <Link href="/produtos" className="hover:text-glacier-900">Produtos</Link>
-          <Link href="/sobre" className="hover:text-glacier-900">Sobre</Link>
-          <Link href="/contato" className="hover:text-glacier-900">Contato</Link>
+          {LINKS_NAV.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="group relative py-1 hover:text-glacier-900"
+            >
+              {link.label}
+              <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-glacier-900 transition-all duration-300 group-hover:w-full" />
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -62,34 +75,16 @@ export default function Header() {
 
       {menuAberto && (
         <nav className="flex flex-col gap-1 border-t border-glacier-100 bg-glacier-50 px-6 py-4 font-body text-sm font-medium text-frost md:hidden">
-          <Link
-            href="/"
-            onClick={() => setMenuAberto(false)}
-            className="rounded-lg px-3 py-3 hover:bg-glacier-100 hover:text-glacier-900"
-          >
-            Home
-          </Link>
-          <Link
-            href="/produtos"
-            onClick={() => setMenuAberto(false)}
-            className="rounded-lg px-3 py-3 hover:bg-glacier-100 hover:text-glacier-900"
-          >
-            Produtos
-          </Link>
-          <Link
-            href="/sobre"
-            onClick={() => setMenuAberto(false)}
-            className="rounded-lg px-3 py-3 hover:bg-glacier-100 hover:text-glacier-900"
-          >
-            Sobre
-          </Link>
-          <Link
-            href="/contato"
-            onClick={() => setMenuAberto(false)}
-            className="rounded-lg px-3 py-3 hover:bg-glacier-100 hover:text-glacier-900"
-          >
-            Contato
-          </Link>
+          {LINKS_NAV.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuAberto(false)}
+              className="rounded-lg px-3 py-3 hover:bg-glacier-100 hover:text-glacier-900"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
       )}
     </header>
