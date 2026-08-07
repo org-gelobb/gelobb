@@ -192,7 +192,7 @@ export default function CheckoutPage() {
               </p>
               {linkWhatsappForaArea && (
                 
-                  href={linkWhatsappForaArea}
+                  <a href={linkWhatsappForaArea}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-block rounded-full bg-red-600 px-5 py-2 font-medium text-white hover:bg-red-700"
