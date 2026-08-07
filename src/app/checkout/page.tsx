@@ -4,6 +4,7 @@ import { forwardRef, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCarrinho } from "@/components/CartContext";
 import { formatarPreco } from "@/lib/format";
+import { montarLinkWhatsApp } from "@/lib/whatsapp";
 
 const OPCOES_PAGAMENTO = ["Pix", "Cartão", "Dinheiro"] as const;
 
@@ -15,11 +16,38 @@ export default function CheckoutPage() {
   const [buscandoCep, setBuscandoCep] = useState(false);
   const [erroCep, setErroCep] = useState<string | null>(null);
 
+  // Verificação de área de entrega
+  const [verificandoArea, setVerificandoArea] = useState(false);
+  const [foraDaArea, setForaDaArea] = useState<boolean | null>(null);
+  const [distancia, setDistancia] = useState<number | null>(null);
+
   const enderecoRef = useRef<HTMLInputElement>(null);
   const numeroRef = useRef<HTMLInputElement>(null);
   const bairroRef = useRef<HTMLInputElement>(null);
   const cidadeRef = useRef<HTMLInputElement>(null);
   const estadoRef = useRef<HTMLInputElement>(null);
+
+  async function verificarAreaEntrega(cepLimpo: string) {
+    setForaDaArea(null);
+    setDistancia(null);
+    setVerificandoArea(true);
+    try {
+      const res = await fetch("/api/checkout/verificar-cep", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cep: cepLimpo }),
+      });
+      const data = await res.json();
+      if (data.dentroArea !== null) {
+        setForaDaArea(!data.dentroArea);
+        setDistancia(data.distanciaKm);
+      }
+    } catch {
+      // Se a verificação falhar, não bloqueamos o cliente por causa disso.
+    } finally {
+      setVerificandoArea(false);
+    }
+  }
 
   async function buscarCep(cepDigitado: string) {
     const cepLimpo = cepDigitado.replace(/\D/g, "");
@@ -43,10 +71,14 @@ export default function CheckoutPage() {
     } finally {
       setBuscandoCep(false);
     }
+
+    verificarAreaEntrega(cepLimpo);
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (foraDaArea) return;
+
     setErro(null);
     setCarregando(true);
 
@@ -113,6 +145,10 @@ export default function CheckoutPage() {
     );
   }
 
+  const mensagemWhatsApp = montarLinkWhatsApp(
+    `Olá! Meu CEP (${distancia ? `~${distancia}km de distância` : "informado"}) está fora da área de entrega automática. Gostaria de combinar a entrega diretamente.`
+  );
+
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="font-display text-3xl font-bold text-glacier-900">Finalizar pedido</h1>
@@ -149,6 +185,31 @@ export default function CheckoutPage() {
           />
           {buscandoCep && <p className="mt-1 text-xs text-steel">Buscando endereço...</p>}
           {erroCep && <p className="mt-1 text-xs text-red-600">{erroCep}</p>}
+          {verificandoArea && (
+            <p className="mt-1 text-xs text-steel">Verificando área de entrega...</p>
+          )}
+
+          {foraDaArea === true && (
+            <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-4">
+              <p className="text-sm font-medium text-red-700">
+                Endereço fora de nossa área de entregas
+              </p>
+              <p className="mt-1 text-xs text-red-600">
+                {distancia !== null
+                  ? `Esse CEP está a aproximadamente ${distancia}km do nosso ponto de referência (mais que os 5km atendidos automaticamente).`
+                  : "Esse CEP está fora do raio atendido automaticamente."}{" "}
+                Fale com a gente pelo WhatsApp para verificar se conseguimos entregar mesmo assim.
+              </p>
+              
+                href={mensagemWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 rounded-full bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+              >
+                Falar no WhatsApp
+              </a>
+            </div>
+          )}
         </div>
 
         <Campo ref={enderecoRef} label="Endereço" name="endereco" required className="sm:col-span-2" />
@@ -183,10 +244,14 @@ export default function CheckoutPage() {
 
         <button
           type="submit"
-          disabled={carregando}
+          disabled={carregando || foraDaArea === true}
           className="sm:col-span-2 mt-2 rounded-full bg-glacier-900 py-4 font-medium text-white hover:bg-glacier-500 disabled:opacity-60"
         >
-          {carregando ? "Enviando pedido..." : "Enviar pedido"}
+          {carregando
+            ? "Enviando pedido..."
+            : foraDaArea === true
+              ? "Endereço fora da área de entrega"
+              : "Enviar pedido"}
         </button>
       </form>
     </section>
