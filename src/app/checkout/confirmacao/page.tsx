@@ -68,22 +68,22 @@ function ConfirmacaoConteudo() {
       } - ${endereco.bairro}, ${endereco.cidade}/${endereco.estado} - CEP ${endereco.cep}`
     : null;
 
-  const linhaSeparadora = "————————————————";
+  const linhaItens = pedido
+    ? pedido.itens.map((i) => `${i.quantidade}x ${i.nome}`).join(", \n") + "."
+    : "";
 
   const mensagem = pedido
     ? [
         `Olá! Acabei de fazer o pedido #${pedido.id.slice(-6).toUpperCase()} no site:`,
-        pedido.itens.map((i) => `${i.quantidade}x ${i.nome}`).join(", ") + ".",
-        linhaSeparadora,
+        linhaItens,
+        " __________________ ",
+        "",
         `Total: ${formatarPreco(pedido.totalCent)}`,
         `Forma de pagamento: ${endereco?.formaPagamento || "(a combinar)"}`,
-        linhaSeparadora,
-        linhaEndereco ? `Endereço de entrega: ${linhaEndereco}` : null,
-        "",
-        "Gostaria de combinar o pagamento e a entrega.",
-      ]
-        .filter((linha) => linha !== null)
-        .join("\n")
+        "__________________",
+        "Endereço de entrega: ",
+        linhaEndereco || "(a combinar)",
+      ].join("\n")
     : "";
 
   const linkWhatsapp = numeroWhatsapp
