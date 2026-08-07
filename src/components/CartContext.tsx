@@ -54,7 +54,7 @@ export function CarrinhoProvider({ children }: { children: ReactNode }) {
     });
 
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setMensagemToast(`${item.nome} adicionado ao carrinho`);
+    setMensagemToast("Produto adicionado no carrinho");
     timeoutRef.current = setTimeout(() => setMensagemToast(null), 2500);
   }
 
