@@ -1,9 +1,4 @@
-// Coordenadas aproximadas do CEP de referência (01203-001, Rua Conselheiro
-// Nébias, Campos Elíseos, São Paulo - SP). Se a origem/loja mudar de
-// endereço, atualize aqui.
 export const CEP_ORIGEM = "01203-001";
-export const COORDENADAS_ORIGEM = { lat: -23.5336, lon: -46.6459 };
-
 export const RAIO_ENTREGA_KM = 5;
 
 /** Distância em km entre dois pontos (fórmula de Haversine). */
@@ -26,25 +21,20 @@ export function distanciaKm(
 }
 
 /**
- * Geocodifica um CEP brasileiro usando o Nominatim (OpenStreetMap).
- * Retorna null se não encontrar coordenadas para o CEP.
+ * Busca latitude/longitude de um CEP usando a AwesomeAPI (gratuita, sem
+ * chave de API, feita especificamente para CEPs brasileiros).
  */
 export async function geocodificarCep(
   cep: string
 ): Promise<{ lat: number; lon: number } | null> {
   const cepLimpo = cep.replace(/\D/g, "");
-  const url = `https://nominatim.openstreetmap.org/search?postalcode=${cepLimpo}&country=Brazil&format=json&limit=1`;
+  if (cepLimpo.length !== 8) return null;
 
-  const res = await fetch(url, {
-    headers: {
-      // Política de uso do Nominatim exige identificar o app nas requisições.
-      "User-Agent": "gelo-bb-checkout (contato@gelobb.com.br)",
-    },
-  });
+  const res = await fetch(`https://cep.awesomeapi.com.br/json/${cepLimpo}`);
   if (!res.ok) return null;
 
-  const data = (await res.json()) as { lat: string; lon: string }[];
-  if (!data.length) return null;
+  const data = (await res.json()) as { lat?: string; lng?: string };
+  if (!data.lat || !data.lng) return null;
 
-  return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+  return { lat: parseFloat(data.lat), lon: parseFloat(data.lng) };
 }
