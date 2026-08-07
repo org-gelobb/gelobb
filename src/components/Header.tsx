@@ -17,6 +17,15 @@ function IconeFechar() {
     </svg>
   );
 }
+function IconeCarrinho() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="17" cy="20" r="1.4" />
+      <path d="M2.5 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 const LINKS_NAV = [
   { href: "/", label: "Home" },
   { href: "/produtos", label: "Produtos" },
@@ -30,7 +39,6 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-glacier-100 bg-glacier-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center">
-          {/* logo um pouco maior ainda, mantendo proporção segura no mobile */}
           <img src="/logo-gelo-bb.png" alt="Gelo B&B" className="h-16 w-auto sm:h-20" />
         </Link>
         <nav className="hidden gap-8 font-body text-sm font-medium text-frost md:flex">
@@ -48,12 +56,15 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/carrinho"
-            className="flex items-center gap-2 rounded-full border border-glacier-900 px-4 py-2 text-sm font-medium text-glacier-900 hover:bg-glacier-900 hover:text-white transition-colors"
+            aria-label={`Carrinho${totalItens > 0 ? `, ${totalItens} ${totalItens === 1 ? "item" : "itens"}` : ""}`}
+            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-glacier-900 text-white transition-colors hover:bg-glacier-500"
           >
-            Carrinho
-            <span className="spec-label rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-700">
-              {totalItens}
-            </span>
+            <IconeCarrinho />
+            {totalItens > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-glacier-50 bg-emerald-100 text-[11px] font-medium text-emerald-800">
+                {totalItens}
+              </span>
+            )}
           </Link>
           <button
             type="button"
