@@ -23,20 +23,15 @@ const LINKS_NAV = [
   { href: "/sobre", label: "Sobre" },
   { href: "/contato", label: "Contato" },
 ];
-
 export default function Header() {
   const { totalItens } = useCarrinho();
   const [menuAberto, setMenuAberto] = useState(false);
-
   return (
     <header className="sticky top-0 z-30 border-b border-glacier-100 bg-glacier-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center">
-          <img
-            src="/logo-gelo-bb.png"
-            alt="Gelo B&B"
-            className="h-11 w-auto sm:h-14 md:h-16"
-          />
+          {/* logo um pouco maior ainda, mantendo proporção segura no mobile */}
+          <img src="/logo-gelo-bb.png" alt="Gelo B&B" className="h-16 w-auto sm:h-20" />
         </Link>
         <nav className="hidden gap-8 font-body text-sm font-medium text-frost md:flex">
           {LINKS_NAV.map((link) => (
@@ -56,7 +51,7 @@ export default function Header() {
             className="flex items-center gap-2 rounded-full border border-glacier-900 px-4 py-2 text-sm font-medium text-glacier-900 hover:bg-glacier-900 hover:text-white transition-colors"
           >
             Carrinho
-            <span className="spec-label rounded-full bg-teal-400 px-2 py-0.5 font-bold text-glacier-900 ring-2 ring-2">
+            <span className="spec-label rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-700">
               {totalItens}
             </span>
           </Link>
