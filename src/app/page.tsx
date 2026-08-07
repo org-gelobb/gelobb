@@ -129,7 +129,7 @@ export default function HomePage() {
               href="/contato"
               className="rounded-full border border-white/60 px-8 py-4 font-medium text-white transition-colors hover:bg-white/10"
             >
-              Falar com a gente
+              Fale conosco
             </Link>
           </div>
         </div>
