@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  COORDENADAS_ORIGEM,
+  CEP_ORIGEM,
   RAIO_ENTREGA_KM,
   distanciaKm,
   geocodificarCep,
@@ -20,20 +20,18 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const destino = await geocodificarCep(cep);
+    const [origem, destino] = await Promise.all([
+      geocodificarCep(CEP_ORIGEM),
+      geocodificarCep(cep),
+    ]);
 
-    if (!destino) {
+    if (!origem || !destino) {
       // Não conseguimos geocodificar: não bloqueamos o cliente, apenas
       // avisamos que não foi possível confirmar a área automaticamente.
       return NextResponse.json({ confirmado: false, dentroArea: null, distanciaKm: null });
     }
 
-    const distancia = distanciaKm(
-      COORDENADAS_ORIGEM.lat,
-      COORDENADAS_ORIGEM.lon,
-      destino.lat,
-      destino.lon
-    );
+    const distancia = distanciaKm(origem.lat, origem.lon, destino.lat, destino.lon);
 
     return NextResponse.json({
       confirmado: true,
