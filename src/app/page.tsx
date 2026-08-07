@@ -107,10 +107,7 @@ export default function HomePage() {
       >
         <div className="absolute inset-0 bg-glacier-900/65" />
         <div className="relative mx-auto max-w-3xl px-6 py-24 text-white">
-          <span className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-glacier-100 backdrop-blur">
-            Gelo B&B
-          </span>
-          <h1 className="mt-6 font-display text-5xl font-bold leading-tight sm:text-6xl">
+          <h1 className="font-display text-5xl font-bold leading-tight sm:text-6xl">
             Não é só gelo.
             <br />
             É o padrão.
@@ -130,7 +127,7 @@ export default function HomePage() {
               href="/contato"
               className="rounded-full border border-white/60 px-8 py-4 font-medium text-white transition-colors hover:bg-white/10"
             >
-              Fale conosco
+              Falar com a gente
             </Link>
           </div>
         </div>
@@ -210,7 +207,7 @@ export default function HomePage() {
               Confira o que nossos clientes dizem sobre a gente no Google.
             </p>
             <a
-              href="https://www.google.com/search?q=Gelo+B%26B&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=GELO&gs_lcrp=EgZjaHJvbWUqCAgCEEUYJxg7MgYIABBFGEEyBggBEEUYOTIICAIQRRgnGDsyBggDEEUYOzIGCAQQRRg8MgYIBRBFGDwyBggGEEUYQTIGCAcQRRg90gEIMzAzOWowajSoAgCwAgE&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
+              href="https://www.google.com/search?q=gelo+b%26b&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyDAgFECMYJxjqAhjwBTIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQs2ODk1MDY2ajBqN6gCCLACAfEF1Wa4J1gGjlU&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
