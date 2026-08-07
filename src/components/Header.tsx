@@ -56,7 +56,7 @@ export default function Header() {
             className="flex items-center gap-2 rounded-full border border-glacier-900 px-4 py-2 text-sm font-medium text-glacier-900 hover:bg-glacier-900 hover:text-white transition-colors"
           >
             Carrinho
-            <span className="spec-label rounded-full bg-teal-400 px-2 py-0.5 font-bold text-glacier-900 ring-2 ring-white">
+            <span className="spec-label rounded-full bg-teal-400 px-2 py-0.5 font-bold text-glacier-900 ring-2 ring-2">
               {totalItens}
             </span>
           </Link>
