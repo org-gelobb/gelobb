@@ -55,7 +55,7 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <Link
-            href="/carrinho"
+            <a href="/carrinho"
             aria-label={`Carrinho${totalItens > 0 ? `, ${totalItens} ${totalItens === 1 ? "item" : "itens"}` : ""}`}
             className="relative flex h-11 w-11 items-center justify-center rounded-full bg-glacier-900 text-white transition-colors hover:bg-glacier-500"
           >
