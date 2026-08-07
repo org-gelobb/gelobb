@@ -209,7 +209,7 @@ export default function HomePage() {
               Confira o que nossos clientes dizem sobre a gente no Google.
             </p>
             
-              href="https://www.google.com/search?q=gelo+b%26b&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyDAgFECMYJxjqAhjwBTIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQs2ODk1MDY2ajBqN6gCCLACAfEF1Wa4J1gGjlU&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
+              <a href="https://www.google.com/search?q=gelo+b%26b&rlz=1C1VDKB_pt-PTBR1155BR1155&oq=&gs_lcrp=EgZjaHJvbWUqCQgAECMYJxjqAjIJCAAQIxgnGOoCMgkIARAjGCcY6gIyCQgCECMYJxjqAjIJCAMQIxgnGOoCMgkIBBAjGCcY6gIyDAgFECMYJxjqAhjwBTIJCAYQIxgnGOoCMgkIBxAjGCcY6gLSAQs2ODk1MDY2ajBqN6gCCLACAfEF1Wa4J1gGjlU&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x94ce59005257e3db:0x9f525f2c9d63fdd3,1,,,,"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-block rounded-full bg-glacier-900 px-8 py-4 font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-glacier-500"
