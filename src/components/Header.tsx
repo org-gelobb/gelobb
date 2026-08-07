@@ -41,7 +41,7 @@ export default function Header() {
         <Link href="/" className="flex items-center">
           <img src="/logo-gelo-bb.png" alt="Gelo B&B" className="h-16 w-auto sm:h-20" />
         </Link>
-        <nav className="hidden gap-8 font-body text-sm font-medium text-frost md:flex">
+        <nav className="hidden gap-8 font-body text-base font-medium text-frost md:flex">
           {LINKS_NAV.map((link) => (
             <Link
               key={link.href}
@@ -78,7 +78,7 @@ export default function Header() {
         </div>
       </div>
       {menuAberto && (
-        <nav className="flex flex-col gap-1 border-t border-glacier-100 bg-glacier-50 px-6 py-4 font-body text-sm font-medium text-frost md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-glacier-100 bg-glacier-50 px-6 py-4 font-body text-[15px] font-medium text-frost md:hidden">
           {LINKS_NAV.map((link) => (
             <Link
               key={link.href}
