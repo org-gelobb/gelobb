@@ -16,7 +16,7 @@ export default function SobrePage() {
       <div className="mt-8 flex justify-center">
         <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-2xl border border-glacier-100 shadow-sm">
           <iframe
-            <a src="https://www.youtube.com/embed/l3f8CbVm2Is"
+            src="https://www.youtube.com/embed/l3f8CbVm2Is"
             title="Como fazemos nosso gelo"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
