@@ -16,7 +16,7 @@ export default function SobrePage() {
       <div className="mt-8 flex justify-center">
         <div className="aspect-video w-full max-w-2xl overflow-hidden rounded-2xl border border-glacier-100 shadow-sm">
           <iframe
-            src="https://www.youtube.com/embed/l3f8CbVm2Is"
+            <a src="https://www.youtube.com/embed/l3f8CbVm2Is"
             title="Como fazemos nosso gelo"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -58,7 +58,7 @@ export default function SobrePage() {
         <p className="mt-6 text-sm text-steel">
           Não tem certeza se seu endereço está dentro da área?{" "}
           
-            href="/contato"
+            <a href="/contato"
             className="font-medium text-glacier-900 underline underline-offset-2 hover:text-glacier-500"
           >
             Entre em contato para saber mais
