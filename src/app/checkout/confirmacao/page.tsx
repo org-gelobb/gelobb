@@ -93,7 +93,7 @@ function ConfirmacaoConteudo() {
   return (
     <section className="mx-auto max-w-xl px-6 py-20 text-center">
       <p className="spec-label text-glacier-500">Pedido recebido</p>
-      <h1 className="mt-2 font-display text-3xl font-bold text-glacier-900">Recebemos seu pedido 🧊</h1>
+      <h1 className="mt-2 font-display text-3xl font-bold text-glacier-900"> Escolha um canal de comunicação para concluir seu pedido. </h1>
       <p className="mt-4 text-steel">
         Este site ainda não processa pagamento online. Envie a mensagem abaixo para a gente
         combinar o pagamento e a entrega.
