@@ -10,6 +10,7 @@ function IconeMenu() {
     </svg>
   );
 }
+
 function IconeFechar() {
   return (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
@@ -17,6 +18,7 @@ function IconeFechar() {
     </svg>
   );
 }
+
 function IconeCarrinho() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -26,21 +28,25 @@ function IconeCarrinho() {
     </svg>
   );
 }
+
 const LINKS_NAV = [
   { href: "/", label: "Home" },
   { href: "/produtos", label: "Produtos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/contato", label: "Contato" },
 ];
+
 export default function Header() {
   const { totalItens } = useCarrinho();
   const [menuAberto, setMenuAberto] = useState(false);
+
   return (
     <header className="sticky top-0 z-30 border-b border-glacier-100 bg-glacier-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center">
           <img src="/logo-gelo-bb.png" alt="Gelo B&B" className="h-16 w-auto sm:h-20" />
         </Link>
+
         <nav className="hidden gap-8 font-body text-base font-medium text-frost md:flex">
           {LINKS_NAV.map((link) => (
             <Link
@@ -53,9 +59,10 @@ export default function Header() {
             </Link>
           ))}
         </nav>
+
         <div className="flex items-center gap-3">
           <Link
-            <a href="/carrinho"
+            href="/carrinho"
             aria-label={`Carrinho${totalItens > 0 ? `, ${totalItens} ${totalItens === 1 ? "item" : "itens"}` : ""}`}
             className="relative flex h-11 w-11 items-center justify-center rounded-full bg-glacier-900 text-white transition-colors hover:bg-glacier-500"
           >
@@ -66,6 +73,7 @@ export default function Header() {
               </span>
             )}
           </Link>
+
           <button
             type="button"
             onClick={() => setMenuAberto((aberto) => !aberto)}
@@ -77,6 +85,7 @@ export default function Header() {
           </button>
         </div>
       </div>
+
       {menuAberto && (
         <nav className="flex flex-col gap-1 border-t border-glacier-100 bg-glacier-50 px-6 py-4 font-body text-[15px] font-medium text-frost md:hidden">
           {LINKS_NAV.map((link) => (
