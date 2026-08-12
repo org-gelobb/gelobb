@@ -7,7 +7,6 @@ function IconeRaio() {
     </svg>
   );
 }
-
 export default function SobrePage() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
@@ -39,7 +38,6 @@ export default function SobrePage() {
           recorrentes ou volumes grandes, fale com a gente pela página de contato.
         </p>
       </div>
-
       <div className="mt-12 rounded-3xl border border-glacier-100 bg-glacier-50 p-10 text-center shadow-sm">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-glacier-900 text-white">
           <IconeRaio />
