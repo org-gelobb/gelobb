@@ -43,3 +43,11 @@
     scroll-behavior: auto !important;
   }
 }
+@keyframes onAutoFillStart {
+  from {}
+  to {}
+}
+
+input:-webkit-autofill {
+  animation-name: onAutoFillStart;
+}
