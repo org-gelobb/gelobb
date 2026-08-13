@@ -44,7 +44,7 @@ export default function SobrePage() {
           <span className="font-medium text-glacier-900">Fale com a gente.</span>
         </p>
         <a
-          href="https://wa.me/5511965448554"
+          href="https://wa.me/5511947253161"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-shrink-0 rounded-full bg-glacier-900 px-6 py-2.5 text-sm font-medium text-white hover:bg-glacier-500"
