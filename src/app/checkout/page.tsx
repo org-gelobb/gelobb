@@ -7,6 +7,47 @@ import { formatarPreco } from "@/lib/format";
 
 const OPCOES_PAGAMENTO = ["Pix", "Cartão", "Dinheiro"] as const;
 
+// Coordenadas da base (R. Conselheiro Nébias, 219 - Campos Elíseos, São Paulo/SP)
+const ORIGEM_LAT = -23.5349;
+const ORIGEM_LON = -46.6462;
+const RAIO_MAXIMO_KM = 5;
+const NUMERO_WHATSAPP_AREA = "5511965448554";
+
+// Fórmula de Haversine: calcula a distância em km entre duas coordenadas geográficas
+function calcularDistanciaKm(lat1: number, lon1: number, lat2: number, lon2: number) {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) ** 2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+async function geocodificarEndereco(rua: string, cidade: string, uf: string) {
+  try {
+    const params = new URLSearchParams({
+      format: "json",
+      street: rua,
+      city: cidade,
+      state: uf,
+      country: "Brazil",
+      limit: "1",
+    });
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?${params.toString()}`);
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export default function CheckoutPage() {
   const { itens, totalCent, limpar } = useCarrinho();
   const router = useRouter();
@@ -15,7 +56,7 @@ export default function CheckoutPage() {
   const [buscandoCep, setBuscandoCep] = useState(false);
   const [erroCep, setErroCep] = useState<string | null>(null);
   const [foraDaArea, setForaDaArea] = useState(false);
-  const [verificandoArea, setVerificandoArea] = useState(false);
+  const [distanciaKm, setDistanciaKm] = useState<number | null>(null);
 
   const enderecoRef = useRef<HTMLInputElement>(null);
   const numeroRef = useRef<HTMLInputElement>(null);
@@ -23,70 +64,61 @@ export default function CheckoutPage() {
   const cidadeRef = useRef<HTMLInputElement>(null);
   const estadoRef = useRef<HTMLInputElement>(null);
 
-  const numeroWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-  const linkWhatsappForaArea = numeroWhatsapp
-    ? `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(
-        "Olá! Digitei meu CEP no checkout e ele apareceu fora da área de entrega. Podemos combinar a entrega por aqui?"
-      )}`
-    : null;
-
-  async function verificarAreaDeEntrega(cepLimpo: string) {
-    setVerificandoArea(true);
-    try {
-      const res = await fetch(`/api/cep?cep=${cepLimpo}`);
-      if (!res.ok) {
-        setForaDaArea(false);
-        return;
-      }
-      const data = await res.json();
-      setForaDaArea(data.verificado ? !data.dentroDaArea : false);
-    } catch {
-      setForaDaArea(false);
-    } finally {
-      setVerificandoArea(false);
-    }
-  }
-
   async function buscarCep(cepDigitado: string) {
     const cepLimpo = cepDigitado.replace(/\D/g, "");
     if (cepLimpo.length !== 8) return;
+
     setErroCep(null);
     setForaDaArea(false);
+    setDistanciaKm(null);
     setBuscandoCep(true);
+
     try {
       const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
       const data = await res.json();
+
       if (data.erro) {
         setErroCep("CEP não encontrado. Preencha o endereço manualmente.");
         return;
       }
+
       if (enderecoRef.current) enderecoRef.current.value = data.logradouro || "";
       if (bairroRef.current) bairroRef.current.value = data.bairro || "";
       if (cidadeRef.current) cidadeRef.current.value = data.localidade || "";
       if (estadoRef.current) estadoRef.current.value = data.uf || "";
       numeroRef.current?.focus();
+
+      // Verifica a distância até a nossa base, para avisar se estiver fora
+      // do raio de entrega. Isso não bloqueia o envio do pedido - só avisa.
+      if (data.logradouro && data.localidade && data.uf) {
+        const coordenadas = await geocodificarEndereco(data.logradouro, data.localidade, data.uf);
+        if (coordenadas) {
+          const distancia = calcularDistanciaKm(
+            ORIGEM_LAT,
+            ORIGEM_LON,
+            coordenadas.lat,
+            coordenadas.lon
+          );
+          setDistanciaKm(distancia);
+          if (distancia > RAIO_MAXIMO_KM) {
+            setForaDaArea(true);
+          }
+        }
+      }
     } catch {
       setErroCep("Não foi possível buscar o CEP agora. Preencha manualmente.");
     } finally {
       setBuscandoCep(false);
     }
-    // roda em paralelo, não trava o preenchimento do endereço
-    verificarAreaDeEntrega(cepLimpo);
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (foraDaArea) {
-      setErro("Endereço fora de nossa área de entregas.");
-      return;
-    }
     setErro(null);
     setCarregando(true);
 
     const form = new FormData(e.currentTarget);
     const formaPagamento = form.get("formaPagamento");
-
-    // Esses campos vão para a API e definem o pedido salvo no banco.
     const dadosEndereco = {
       clienteNome: form.get("clienteNome"),
       clienteEmail: form.get("clienteEmail"),
@@ -118,8 +150,6 @@ export default function CheckoutPage() {
         return;
       }
 
-      // Guarda endereço + forma de pagamento só no navegador do cliente,
-      // para montar a mensagem do WhatsApp na página de confirmação.
       try {
         sessionStorage.setItem(
           `endereco-pedido-${data.pedidoId}`,
@@ -180,29 +210,32 @@ export default function CheckoutPage() {
             placeholder="00000-000"
             onBlur={(e) => buscarCep(e.target.value)}
           />
-          {buscandoCep && <p className="mt-1 text-xs text-steel">Buscando endereço...</p>}
+          {buscandoCep && <p className="mt-1 text-xs text-steel">Verificando endereço e área de entrega...</p>}
           {erroCep && <p className="mt-1 text-xs text-red-600">{erroCep}</p>}
-          {verificandoArea && (
-            <p className="mt-1 text-xs text-steel">Verificando área de entrega...</p>
-          )}
-          {foraDaArea && (
-            <div className="mt-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-              <p className="font-medium">
-                Endereço fora de nossa área de entregas. Entre em contato conosco.
-              </p>
-              {linkWhatsappForaArea && (
-                
-                  <a href={linkWhatsappForaArea}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-block rounded-full bg-red-600 px-5 py-2 font-medium text-white hover:bg-red-700"
-                >
-                  Falar no WhatsApp
-                </a>
-              )}
-            </div>
-          )}
         </div>
+
+        {foraDaArea && (
+          <div className="sm:col-span-2 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+            <p className="text-sm font-medium text-amber-900">
+              Endereço fora de nossa área de entrega
+              {distanciaKm && ` (aprox. ${distanciaKm.toFixed(1)}km da nossa base)`}.
+            </p>
+            <p className="mt-1 text-sm text-amber-800">
+              Avaliamos entregas fora do raio de {RAIO_MAXIMO_KM}km caso a caso. Fale com a gente
+              antes de continuar.
+            </p>
+            <a
+              href={`https://wa.me/${NUMERO_WHATSAPP_AREA}?text=${encodeURIComponent(
+                "Olá! Meu endereço parece estar fora da área de entrega do site, gostaria de confirmar se conseguem atender."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block rounded-full bg-glacier-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-glacier-500"
+            >
+              Falar no WhatsApp
+            </a>
+          </div>
+        )}
 
         <Campo ref={enderecoRef} label="Endereço" name="endereco" required className="sm:col-span-2" />
         <Campo ref={numeroRef} label="Número" name="numero" required />
@@ -219,13 +252,7 @@ export default function CheckoutPage() {
                 key={opcao}
                 className="flex cursor-pointer items-center gap-2 rounded-full border border-glacier-100 px-4 py-2 text-sm has-[:checked]:border-glacier-900 has-[:checked]:bg-glacier-900 has-[:checked]:text-white"
               >
-                <input
-                  type="radio"
-                  name="formaPagamento"
-                  value={opcao}
-                  required
-                  className="sr-only"
-                />
+                <input type="radio" name="formaPagamento" value={opcao} required className="sr-only" />
                 {opcao}
               </label>
             ))}
@@ -236,7 +263,7 @@ export default function CheckoutPage() {
 
         <button
           type="submit"
-          disabled={carregando || foraDaArea}
+          disabled={carregando}
           className="sm:col-span-2 mt-2 rounded-full bg-glacier-900 py-4 font-medium text-white hover:bg-glacier-500 disabled:opacity-60"
         >
           {carregando ? "Enviando pedido..." : "Enviar pedido"}
