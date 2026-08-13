@@ -11,7 +11,7 @@ const OPCOES_PAGAMENTO = ["Pix", "Cartão", "Dinheiro"] as const;
 const ORIGEM_LAT = -23.5349;
 const ORIGEM_LON = -46.6462;
 const RAIO_MAXIMO_KM = 5;
-const NUMERO_WHATSAPP_AREA = "5511965448554";
+const NUMERO_WHATSAPP_AREA = "5511947253161";
 
 // Fórmula de Haversine: calcula a distância em km entre duas coordenadas geográficas
 function calcularDistanciaKm(lat1: number, lon1: number, lat2: number, lon2: number) {
@@ -114,6 +114,12 @@ export default function CheckoutPage() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (foraDaArea) {
+      setErro("Não é possível finalizar pedidos fora da nossa área de entrega. Fale com a gente pelo WhatsApp.");
+      return;
+    }
+
     setErro(null);
     setCarregando(true);
 
@@ -221,8 +227,8 @@ export default function CheckoutPage() {
               {distanciaKm && ` (aprox. ${distanciaKm.toFixed(1)}km da nossa base)`}.
             </p>
             <p className="mt-1 text-sm text-amber-800">
-              Avaliamos entregas fora do raio de {RAIO_MAXIMO_KM}km caso a caso. Fale com a gente
-              antes de continuar.
+              Não é possível finalizar o pedido para esse endereço pelo site. Fale com a gente
+              pelo WhatsApp para avaliarmos sua entrega.
             </p>
             <a
               href={`https://wa.me/${NUMERO_WHATSAPP_AREA}?text=${encodeURIComponent(
@@ -263,10 +269,14 @@ export default function CheckoutPage() {
 
         <button
           type="submit"
-          disabled={carregando}
-          className="sm:col-span-2 mt-2 rounded-full bg-glacier-900 py-4 font-medium text-white hover:bg-glacier-500 disabled:opacity-60"
+          disabled={carregando || foraDaArea}
+          className="sm:col-span-2 mt-2 rounded-full bg-glacier-900 py-4 font-medium text-white hover:bg-glacier-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {carregando ? "Enviando pedido..." : "Enviar pedido"}
+          {foraDaArea
+            ? "Fora da área de entrega"
+            : carregando
+              ? "Enviando pedido..."
+              : "Enviar pedido"}
         </button>
       </form>
     </section>
