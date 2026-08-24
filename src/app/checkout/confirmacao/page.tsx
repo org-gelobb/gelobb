@@ -60,7 +60,7 @@ function ConfirmacaoConteudo() {
     );
   }
 
-  const numeroWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+     const NUMERO_WHATSAPP_AREA = "5511947253161";
 
   const linhaEndereco = endereco
     ? `${endereco.endereco}, ${endereco.numero}${
