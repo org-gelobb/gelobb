@@ -87,7 +87,7 @@ function ConfirmacaoConteudo() {
     : "";
 
   const linkWhatsapp = numeroWhatsapp
-    ? `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensagem)}`
+    ? `https://wa.me/5511965448554}?text=${encodeURIComponent(mensagem)}`
     : null;
 
   return (
