@@ -60,7 +60,14 @@ function ConfirmacaoConteudo() {
     );
   }
 
-  const numeroWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  // wa.me só aceita dígitos: código do país + DDD + número, sem "+", espaços,
+  // traços ou parênteses. Se a env var vier com qualquer um desses caracteres
+  // (ex: "+55 (11) 98765-4321"), o link quebra e o WhatsApp mostra 404.
+  // Aqui removemos tudo que não for dígito antes de montar o link.
+  const numeroWhatsappBruto = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const numeroWhatsapp = numeroWhatsappBruto
+    ? numeroWhatsappBruto.replace(/\D/g, "")
+    : undefined;
 
   const linhaEndereco = endereco
     ? `${endereco.endereco}, ${endereco.numero}${
