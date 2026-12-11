@@ -1,30 +1,18 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { CarrinhoProvider } from "@/components/CartContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  axes: ["opsz", "wdth"],
   variable: "--font-display",
 });
 
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
-
 export const metadata: Metadata = {
-  title: "Gelo B&B - Não é só gelo. É o padrão ! ",
+  title: "Gelo B&B - Não é só gelo. É o padrão!",
   description:
     "Gelo em cubo cristalino, produzido com água triplamente filtrada. Entrega para bares, restaurantes e eventos.",
 };
@@ -32,7 +20,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className={`${display.variable} ${body.variable} ${mono.variable} font-body bg-glacier-50 text-frost antialiased`}>
+      <body className={`${bricolage.variable} font-body bg-gelo text-tinta antialiased`}>
         <CarrinhoProvider>
           <Header />
           <main className="min-h-[70vh]">{children}</main>

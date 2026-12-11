@@ -2,47 +2,51 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-glacier-100 bg-[#0a2752] text-glacier-100">
-      <div className="facet-divider" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+    <footer className="mt-16 bg-tinta text-geada">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-12 pt-10 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-lg font-bold text-white">GELO B&B</p>
-          <p className="mt-3 max-w-xs text-sm text-glacier-100">
-            Gelo em cubo cristalino, produzido com água triplamente filtrada. Entregamos para bares,
+          <p className="titulo text-5xl text-white sm:text-6xl">
+            Gelo B&B
+          </p>
+          <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-geada/90">
+            Gelo em cubo cristalino, de água triplamente filtrada. Entregamos para casas, bares,
             restaurantes, eventos e distribuidoras.
           </p>
         </div>
         <div>
-          <p className="spec-label text-glacier-300">Navegação</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href="/produtos" className="hover:text-white">Produtos</Link></li>
-            <li><Link href="/sobre" className="hover:text-white">Sobre</Link></li>
-            <li><Link href="/contato" className="hover:text-white">Contato</Link></li>
+          <p className="font-semibold text-glacier-300">Navegue</p>
+          <ul className="mt-3 space-y-2 text-[15px]">
+            <li><Link href="/produtos" className="hover:text-white hover:underline">Produtos</Link></li>
+            <li><Link href="/sobre" className="hover:text-white hover:underline">Como fazemos</Link></li>
+            <li><Link href="/contato" className="hover:text-white hover:underline">Contato</Link></li>
+            <li><Link href="/carrinho" className="hover:text-white hover:underline">Carrinho</Link></li>
           </ul>
         </div>
         <div>
-          <p className="spec-label text-glacier-100">Contato</p>
-          <ul className="mt-3 space-y-2 text-sm text-glacier-100">
-            <li>gelodobb@gmail.com</li>
-            <li>(11) 94725-3161</li>
-            <li>(11) 96544-8554</li>
-           <li>(11) 3333-1183</li>
+          <p className="font-semibold text-glacier-300">Fale com a gente</p>
+          <ul className="mt-3 space-y-2 text-[15px] tabular-nums">
             <li>
-              <a
-                href="https://instagram.com/bb_gelo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white"
-              >
-                @bb_gelo
+              <a href="https://wa.me/5511947253161" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                (11) 94725-3161
+              </a>
+            </li>
+            <li>(11) 96544-8554</li>
+            <li>(11) 3333-1183</li>
+            <li>
+              <a href="mailto:gelodobb@gmail.com" className="hover:text-white hover:underline">gelodobb@gmail.com</a>
+            </li>
+            <li>
+              <a href="https://instagram.com/bb_gelo" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                @bb_gelo no Instagram
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <p className="border-t border-glacier-700 px-6 py-4 text-center font-mono text-xs text-glacier-100">
-        © {new Date().getFullYear()} Gelo B&B. Todos os direitos reservados.
-      </p>
+      <div className="mx-auto flex max-w-6xl flex-col gap-1 border-t border-white/10 px-5 py-5 text-sm text-geada/70 sm:flex-row sm:justify-between sm:px-8">
+        <p>© {new Date().getFullYear()} Gelo B&B. Todos os direitos reservados.</p>
+        <p>R. Conselheiro Nébias, 219, Campos Elíseos, São Paulo</p>
+      </div>
     </footer>
   );
 }
