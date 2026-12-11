@@ -70,7 +70,7 @@ export default async function HomePage() {
       {/* Abertura: o saco de gelo espiando por cima do título, como o pinguim no logo */}
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pt-16 lg:pb-24">
-          <h1 className="titulo relative z-0 text-[clamp(4.25rem,15vw,11.5rem)] text-marinho">
+          <h1 className="titulo relative z-0 text-[clamp(3.5rem,12vw,9rem)] text-marinho">
             Não é só gelo.
             <br />
             É o padrão.
@@ -79,11 +79,11 @@ export default async function HomePage() {
           <img
             src="/gelo.site.jpg"
             alt="Saco de 5 kg de Gelo B&B ao lado de um balde cheio de cubos"
-            className="saco-entra relative z-10 mx-auto -mt-16 w-[85%] max-w-[360px] drop-shadow-[0_30px_40px_rgb(var(--cor-texto)/0.25)] sm:-mt-20 lg:absolute lg:right-[max(1rem,calc((100vw-72rem)/2))] lg:top-10 lg:mt-0 lg:w-[500px] lg:max-w-none"
+            className="saco-entra relative z-10 mx-auto -mt-16 w-[85%] max-w-[360px] drop-shadow-[0_30px_40px_rgb(var(--cor-texto)/0.25)] sm:-mt-20 lg:absolute lg:right-[max(4rem,calc((100vw-72rem)/2+5rem))] lg:top-8 lg:mt-0 lg:w-[420px] lg:max-w-none"
           />
 
           <div className="relative z-20 mt-8 max-w-md lg:mt-12">
-            <p className="text-lg leading-relaxed text-tinta sm:text-xl">
+            <p className="text-base leading-relaxed text-tinta sm:text-lg">
               Cubos cristalinos de água triplamente filtrada, que derretem devagar e não deixam gosto
               na bebida. Entregamos em São Paulo para casas, bares, restaurantes e eventos.
             </p>
@@ -110,7 +110,7 @@ export default async function HomePage() {
       {/* Prova social em uma frase só, com os números contando ao aparecer */}
       <section className="corte-diagonal bg-marinho text-white">
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16">
-          <p className="titulo max-w-5xl text-[clamp(2.5rem,6.5vw,5.25rem)] leading-[0.98]">
+          <p className="titulo max-w-5xl text-[clamp(2.125rem,5.25vw,4.25rem)] leading-[0.98]">
             Mais de <Contador ate={500} /> clientes já gelaram a bebida com a gente. Foram mais de{" "}
             <Contador ate={35000} duracao={2000} /> pacotes entregues.
           </p>
@@ -122,8 +122,8 @@ export default async function HomePage() {
       {produtos.length > 0 && (
         <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <div className="text-center">
-            <h2 className="titulo text-[clamp(3rem,7vw,5.5rem)] text-marinho">Nossos produtos</h2>
-            <p className="mt-3 text-lg text-steel">Para a sua casa, para o seu bar, para a sua festa.</p>
+            <h2 className="titulo text-[clamp(2.5rem,5.5vw,4.25rem)] text-marinho">Nossos produtos</h2>
+            <p className="mt-3 text-base text-steel sm:text-lg">Para a sua casa, para o seu bar, para a sua festa.</p>
           </div>
           <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
             {produtos.map((p) => (
@@ -142,11 +142,11 @@ export default async function HomePage() {
       <section className="bg-gelo">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-2 md:gap-16">
           <div>
-            <h2 className="titulo text-[clamp(3rem,6.5vw,5rem)] text-marinho">Gelo limpo, que gela de verdade</h2>
-            <p className="mt-4 text-lg font-medium text-cobalto">Feito para a sua bebida e para o seu negócio.</p>
+            <h2 className="titulo text-[clamp(2.5rem,5vw,4rem)] text-marinho">Gelo limpo, que gela de verdade</h2>
+            <p className="mt-4 text-base font-medium text-cobalto sm:text-lg">Feito para a sua bebida e para o seu negócio.</p>
             <ul className="mt-8 space-y-4">
               {VANTAGENS.map((v) => (
-                <li key={v.rotulo} className="flex gap-3 text-[17px] leading-relaxed text-tinta">
+                <li key={v.rotulo} className="flex gap-3 text-base leading-relaxed text-tinta">
                   <IconeCheck />
                   <span>
                     <strong className="font-semibold">{v.rotulo}:</strong> {v.texto}
@@ -171,7 +171,7 @@ export default async function HomePage() {
       <section className="bg-geada/50">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <div className="text-center">
-            <h2 className="titulo text-[clamp(3rem,7vw,5.5rem)] text-marinho">Quem pede, volta</h2>
+            <h2 className="titulo text-[clamp(2.5rem,5.5vw,4.25rem)] text-marinho">Quem pede, volta</h2>
             {google && google.total > 0 ? (
               <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg text-steel">
                 <Estrelas total={Math.round(google.nota)} />
@@ -181,7 +181,7 @@ export default async function HomePage() {
                 </span>
               </p>
             ) : (
-              <p className="mt-3 text-lg text-steel">O que nossos clientes dizem no Google.</p>
+              <p className="mt-3 text-base text-steel sm:text-lg">O que nossos clientes dizem no Google.</p>
             )}
           </div>
           {avaliacoes.length > 0 && (
@@ -198,7 +198,7 @@ export default async function HomePage() {
                   <div className="mt-4">
                     <Estrelas total={d.estrelas} />
                   </div>
-                  <blockquote className="mt-4 line-clamp-6 text-lg font-medium leading-snug text-tinta">“{d.texto}”</blockquote>
+                  <blockquote className="mt-4 line-clamp-6 text-base font-medium leading-snug text-tinta">“{d.texto}”</blockquote>
                   <p className="mt-auto pt-4 text-sm text-steel">
                     {d.perfilUrl ? (
                       <a href={d.perfilUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-tinta hover:text-cobalto hover:underline">
@@ -228,10 +228,10 @@ export default async function HomePage() {
 
       {/* Área de entrega */}
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[auto_1fr_auto] md:gap-14">
-        <p className="titulo text-[clamp(5rem,12vw,8rem)] text-cobalto">5 km</p>
+        <p className="titulo text-[clamp(4rem,9vw,6.5rem)] text-cobalto">5 km</p>
         <div>
-          <h2 className="titulo text-4xl text-marinho sm:text-5xl">Nossa área de entrega</h2>
-          <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-steel">
+          <h2 className="titulo text-3xl text-marinho sm:text-4xl">Nossa área de entrega</h2>
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-steel">
             Entregamos num raio de 5 km a partir da R. Conselheiro Nébias, 219, em Campos Elíseos. Está mais
             longe? Chame no WhatsApp e a gente vê como resolver.
           </p>
