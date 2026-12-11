@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
 import FaixaCorrida from "@/components/FaixaCorrida";
 import Contador from "@/components/Contador";
-import { obterAvaliacoesGoogle } from "@/lib/avaliacoes";
+import { obterAvaliacoesGoogle, type Avaliacao } from "@/lib/avaliacoes";
 
 export const revalidate = 60;
 
@@ -17,6 +17,14 @@ const VANTAGENS = [
   { rotulo: "Derrete devagar", texto: "cubo denso que gela mais e dilui menos o drinque." },
   { rotulo: "Selado na hora", texto: "ensacado logo depois de pronto e entregue em caixa térmica." },
   { rotulo: "Atacado e varejo", texto: "do saco para o churrasco ao estoque da semana do bar." },
+];
+
+// Avaliações reais do Google, copiadas como os clientes escreveram.
+// Aparecem enquanto a busca automática (GOOGLE_PLACES_API_KEY) não estiver ligada.
+const AVALIACOES_FIXAS: Avaliacao[] = [
+  { nome: "Sabrina A.", estrelas: 5, quando: "março de 2025", texto: "Pessoal quem não conhece o gelo do BB esta perdendo, preço muito bom,entrega rápida, gelos tudo soltinho e o melhor entrega até às 22 horas...Parabéns pelo trabalho super indico!" },
+  { nome: "Guilherme F.", estrelas: 5, quando: "março de 2025", texto: "Muito bom, estregas muito rapidas, e trabalham muito bem!" },
+  { nome: "Elionaldo F.", estrelas: 5, quando: "março de 2025", texto: "Entrega rápida preços bom" },
 ];
 
 function IconeCheck() {
@@ -50,7 +58,7 @@ function iniciais(nome: string) {
 
 export default async function HomePage() {
   const google = await obterAvaliacoesGoogle();
-  const avaliacoes = google?.avaliacoes ?? [];
+  const avaliacoes = google?.avaliacoes.length ? google.avaliacoes : AVALIACOES_FIXAS;
   const produtos = await prisma.produto.findMany({
     where: { ativo: true },
     orderBy: { criadoEm: "asc" },
