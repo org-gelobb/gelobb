@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
 import FaixaCorrida from "@/components/FaixaCorrida";
 import Contador from "@/components/Contador";
+import { obterAvaliacoesGoogle } from "@/lib/avaliacoes";
 
 export const revalidate = 60;
 
@@ -17,12 +18,6 @@ const VANTAGENS = [
   { rotulo: "Selado na hora", texto: "ensacado logo depois de pronto e entregue em caixa térmica." },
   { rotulo: "Atacado e varejo", texto: "do saco para o churrasco ao estoque da semana do bar." },
 ];
-
-// Depoimentos de clientes. Para mostrar os cards, adicione aqui avaliações
-// reais do Google (com autorização do cliente), por exemplo:
-// { nome: "Maria", estrelas: 5, texto: "Gelo ótimo e entrega rápida." },
-// Enquanto a lista estiver vazia, a seção mostra só o link para o Google.
-const DEPOIMENTOS: { nome: string; estrelas: number; texto: string }[] = [];
 
 function IconeCheck() {
   return (
@@ -54,6 +49,8 @@ function iniciais(nome: string) {
 }
 
 export default async function HomePage() {
+  const google = await obterAvaliacoesGoogle();
+  const avaliacoes = google?.avaliacoes ?? [];
   const produtos = await prisma.produto.findMany({
     where: { ativo: true },
     orderBy: { criadoEm: "asc" },
@@ -167,27 +164,50 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <div className="text-center">
             <h2 className="titulo text-[clamp(3rem,7vw,5.5rem)] text-marinho">Quem pede, volta</h2>
-            <p className="mt-3 text-lg text-steel">O que nossos clientes dizem no Google.</p>
-          </div>
-          {DEPOIMENTOS.length > 0 && (
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {DEPOIMENTOS.map((d, i) => (
-              <li key={i} className="flex flex-col items-center rounded-3xl bg-white px-6 py-8 text-center ring-1 ring-geada">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-marinho text-lg font-bold text-white" aria-hidden="true">
-                  {iniciais(d.nome)}
+            {google && google.total > 0 ? (
+              <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg text-steel">
+                <Estrelas total={Math.round(google.nota)} />
+                <span>
+                  <strong className="font-semibold text-tinta">{google.nota.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>{" "}
+                  de 5, em {google.total.toLocaleString("pt-BR")} avaliações no Google
                 </span>
-                <div className="mt-4">
-                  <Estrelas total={d.estrelas} />
-                </div>
-                <blockquote className="mt-4 text-lg font-medium leading-snug text-tinta">“{d.texto}”</blockquote>
-                <p className="mt-3 text-sm text-steel">{d.nome}</p>
-              </li>
-            ))}
-          </ul>
+              </p>
+            ) : (
+              <p className="mt-3 text-lg text-steel">O que nossos clientes dizem no Google.</p>
+            )}
+          </div>
+          {avaliacoes.length > 0 && (
+            <ul className="mt-12 grid gap-6 md:grid-cols-3">
+              {avaliacoes.map((d, i) => (
+                <li key={i} className="flex flex-col items-center rounded-3xl bg-white px-6 py-8 text-center ring-1 ring-geada">
+                  {d.fotoUrl ? (
+                    <img src={d.fotoUrl} alt="" referrerPolicy="no-referrer" className="h-14 w-14 rounded-full object-cover" />
+                  ) : (
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-marinho text-lg font-bold text-white" aria-hidden="true">
+                      {iniciais(d.nome)}
+                    </span>
+                  )}
+                  <div className="mt-4">
+                    <Estrelas total={d.estrelas} />
+                  </div>
+                  <blockquote className="mt-4 line-clamp-6 text-lg font-medium leading-snug text-tinta">“{d.texto}”</blockquote>
+                  <p className="mt-auto pt-4 text-sm text-steel">
+                    {d.perfilUrl ? (
+                      <a href={d.perfilUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-tinta hover:text-cobalto hover:underline">
+                        {d.nome}
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-tinta">{d.nome}</span>
+                    )}
+                    {d.quando && <span className="block">{d.quando}, no Google</span>}
+                  </p>
+                </li>
+              ))}
+            </ul>
           )}
           <p className="mt-10 text-center">
             <a
-              href={LINK_AVALIACOES}
+              href={google?.linkGoogle ?? LINK_AVALIACOES}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block rounded-full border-2 border-cobalto bg-white px-7 py-[14px] font-semibold text-cobalto transition-colors hover:bg-cobalto hover:text-white"

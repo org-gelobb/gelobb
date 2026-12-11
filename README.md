@@ -103,6 +103,19 @@ Pronto! Seu site já está no ar, com produtos cadastrados e pronto para receber
 
 ---
 
+## Avaliações do Google na página inicial (opcional)
+
+A seção "Quem pede, volta" pode mostrar automaticamente a nota do Gelo B&B no Google e até 3 avaliações (com 4 ou 5 estrelas e com texto), puxadas direto do Google uma vez por dia. Sem a configuração abaixo, ela mostra só o botão "Ver avaliações no Google".
+
+1. Entre em https://console.cloud.google.com com a conta Google da empresa e crie um projeto (ex: `gelo-bb-site`).
+2. Em **APIs e serviços → Biblioteca**, procure **Places API (New)** e clique em **Ativar**. O Google pede um cartão para ativar o faturamento; como o site faz só 1 consulta por dia, o uso fica dentro do crédito mensal gratuito do Google.
+3. Em **APIs e serviços → Credenciais**, clique em **Criar credenciais → Chave de API**. Depois clique na chave criada e, em **Restrições de API**, escolha só a **Places API (New)**.
+4. Na Vercel, em **Settings → Environment Variables**, crie `GOOGLE_PLACES_API_KEY` com essa chave e faça um novo deploy (**Deployments → ⋯ → Redeploy**).
+
+O site encontra o Gelo B&B pelo nome e endereço. Se aparecer o lugar errado, coloque o ID do lugar em `GOOGLE_PLACE_ID` (dá para descobrir o ID em https://developers.google.com/maps/documentation/places/web-service/place-id).
+
+---
+
 ## Segurança — o que já está implementado
 
 - **Proteção contra SQL Injection**: todo acesso ao banco passa pelo Prisma, que usa consultas parametrizadas — nunca SQL "cru" com dados do usuário.
