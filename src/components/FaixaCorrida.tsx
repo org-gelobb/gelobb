@@ -24,7 +24,7 @@ function Linha({ escondida = false }: { escondida?: boolean }) {
     <ul className="flex shrink-0 items-center" aria-hidden={escondida || undefined}>
       {FRASES.map((f) => (
         <li key={f} className="flex items-center gap-8 pr-8">
-          <span className="titulo whitespace-nowrap text-3xl sm:text-4xl">{f}</span>
+          <span className="titulo whitespace-nowrap text-2xl sm:text-3xl">{f}</span>
           <Cubo />
         </li>
       ))}
